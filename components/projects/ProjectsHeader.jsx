@@ -49,18 +49,18 @@ export default function ProjectsHeader() {
     <section
       id="projects-header"
       ref={sectionRef}
-      className="py-24 overflow-hidden"
+      className="py-16 md:py-24 overflow-hidden"
       style={{ background: '#140d27' }}
     >
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-6 lg:px-12">
         <span className="badge-pill mb-6 inline-block projects-caption">03 / SELECTED WORKS</span>
 
         {/* Title row — stroke-to-fill scroll reveal */}
-        <div className="flex flex-wrap items-center gap-x-4 mb-6">
+        <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 mb-6">
           <StrokeRevealText
             text="SOME OF MY"
             as="span"
-            className="font-display text-[clamp(40px,6vw,80px)] font-bold uppercase leading-[1.0] whitespace-nowrap"
+            className="font-display text-[clamp(32px,6vw,80px)] font-bold uppercase leading-[1.0] whitespace-nowrap"
             strokeColor="rgba(255,255,255,0.22)"
             fillColor="#ffffff"
             strokeWidth={1}
@@ -69,7 +69,7 @@ export default function ProjectsHeader() {
           />
           <span
             ref={arrowsRef}
-            className="inline-block font-display text-[clamp(40px,6vw,80px)] font-bold leading-[1.0] select-none"
+            className="inline-block font-display text-[clamp(32px,6vw,80px)] font-bold leading-[1.0] select-none hidden sm:inline-block"
             style={{ color: '#a855f7' }}
           >
             ⟶⟶
@@ -77,7 +77,7 @@ export default function ProjectsHeader() {
           <StrokeRevealText
             text="PROJECTS"
             as="span"
-            className="font-display text-[clamp(40px,6vw,80px)] font-bold uppercase leading-[1.0] whitespace-nowrap"
+            className="font-display text-[clamp(32px,6vw,80px)] font-bold uppercase leading-[1.0] whitespace-nowrap"
             strokeColor="rgba(255,255,255,0.22)"
             fillColor="#ffffff"
             strokeWidth={1}

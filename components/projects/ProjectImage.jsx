@@ -190,21 +190,38 @@ export default function ProjectImage({ project, isReversed }) {
   return (
     <div
       ref={containerRef}
-      className="relative overflow-hidden rounded-lg bg-[#111111]"
+      className="group relative overflow-hidden rounded-2xl bg-[#111111] border border-white/15 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)] transition-all duration-500 hover:border-white/30"
       style={{ perspective: '1000px', aspectRatio: '16/10' }}
       data-cursor="view"
     >
-      <div ref={imageRef} className="w-full h-full" style={{ transformStyle: 'preserve-3d' }}>
-        {pattern}
-        {/* Gradient overlay */}
+      {/* Accent top rim glow */}
+      <div
+        className="absolute top-0 left-0 right-0 h-[1px] z-20 opacity-60 group-hover:opacity-100 transition-opacity duration-500"
+        style={{ background: `linear-gradient(90deg, transparent, ${project.accentColor}, transparent)` }}
+      />
+
+      <div ref={imageRef} className="w-full h-full relative" style={{ transformStyle: 'preserve-3d' }}>
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            decoding="async"
+          />
+        ) : (
+          pattern
+        )}
+
+        {/* Subtle accent glow on hover */}
         <div
-          className="absolute inset-0 transition-opacity duration-500"
-          style={{ background: `linear-gradient(135deg, transparent 0%, rgba(0,0,0,0.3) 100%)` }}
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+          style={{ background: `radial-gradient(circle at 50% 0%, ${project.accentColor}1a 0%, transparent 70%)` }}
         />
-        {/* Accent tint on hover — handled via CSS since it's a simple color shift */}
+
+        {/* Diagonal glass sheen sweep on hover */}
         <div
-          className="absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-500"
-          style={{ background: `linear-gradient(135deg, ${project.accentColor}18 0%, transparent 100%)` }}
+          className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out pointer-events-none"
+          style={{ background: 'linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.08) 50%, transparent 60%)' }}
         />
       </div>
     </div>
