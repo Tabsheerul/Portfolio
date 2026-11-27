@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { cn } from '@/lib/utils';
+import { scrollToSection } from '@/lib/scroll';
 
 export default function NavLink({ href, isActive, children, isButton = false, className = '' }) {
   const linkRef = useRef(null);
@@ -43,15 +44,7 @@ export default function NavLink({ href, isActive, children, isButton = false, cl
 
   const handleClick = (e) => {
     e.preventDefault();
-    if (window.appLenis) {
-      window.appLenis.scrollTo(href, { offset: -80 });
-    } else {
-      const el = document.querySelector(href);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 80;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }
+    scrollToSection(href, { offset: -80 });
   };
 
   return (

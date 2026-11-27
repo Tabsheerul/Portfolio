@@ -90,6 +90,7 @@ export default function RootLayout({ children }) {
               url: 'https://tabsheerul.dev',
               sameAs: [
                 'https://github.com/Tabsheerul',
+                'https://www.linkedin.com/in/tabsheerul-hafeez/',
               ],
               address: {
                 '@type': 'PostalAddress',

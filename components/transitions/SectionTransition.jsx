@@ -13,12 +13,13 @@ export default function SectionTransition() {
   useGSAP(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
+    const isSmall = window.innerWidth < 640;
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
         start: 'top top',
-        end: '+=120%',
+        end: isSmall ? '+=80%' : '+=120%',
         pin: true,
         scrub: 1,
       }
@@ -26,15 +27,15 @@ export default function SectionTransition() {
 
     // Phase 1: Text rises into view from bottom
     tl.fromTo('.transition-line',
-      { y: 120, opacity: 0 },
+      { y: isSmall ? 70 : 120, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.3, stagger: 0.08, ease: 'power2.out' }
     );
 
-    // Phase 2: Text spreads apart dramatically
+    // Phase 2: Text spreads apart dramatically (gentler on mobile to prevent edge clipping)
     tl.to('.transition-line', {
-      letterSpacing: '0.18em',
+      letterSpacing: isSmall ? '0.07em' : '0.18em',
       opacity: 0.15,
-      scale: 1.08,
+      scale: isSmall ? 1.03 : 1.08,
       duration: 0.4,
       ease: 'none'
     }, '+=0.1');
@@ -60,7 +61,7 @@ export default function SectionTransition() {
     <section
       ref={sectionRef}
       id="transition-hero-architecture"
-      className="section-transition relative h-screen flex items-center justify-center overflow-hidden z-10"
+      className="section-transition relative h-screen flex items-center justify-center overflow-hidden z-10 px-4"
       style={{ background: '#0d0a1a' }}
     >
       {/* Watermark background text */}
@@ -77,14 +78,14 @@ export default function SectionTransition() {
       </div>
 
       {/* Foreground text */}
-      <div className="relative z-10 text-center">
+      <div className="relative z-10 text-center max-w-full">
         <div className="overflow-hidden">
-          <span className="transition-line block font-display text-[clamp(44px,9vw,130px)] font-bold uppercase text-white leading-[1.05] opacity-0 whitespace-nowrap">
+          <span className="transition-line block font-display text-[clamp(26px,7.8vw,128px)] font-bold uppercase text-white leading-[1.08] opacity-0 sm:whitespace-nowrap">
             CODE IS <span className="font-serif italic font-normal text-purple-300">POETRY.</span>
           </span>
         </div>
         <div className="overflow-hidden mt-2">
-          <span className="transition-line block font-display text-[clamp(44px,9vw,130px)] font-bold uppercase text-purple-400 leading-[1.05] opacity-0 whitespace-nowrap">
+          <span className="transition-line block font-display text-[clamp(26px,7.8vw,128px)] font-bold uppercase text-purple-400 leading-[1.08] opacity-0 sm:whitespace-nowrap">
             SYSTEMS ARE <span className="font-serif italic font-normal text-[#f0eeff]">ART.</span>
           </span>
         </div>

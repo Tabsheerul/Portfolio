@@ -13,26 +13,27 @@ export default function SectionTransitionProjects() {
   useGSAP(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
+    const isSmall = window.innerWidth < 640;
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
         start: 'top top',
-        end: '+=100%',
+        end: isSmall ? '+=75%' : '+=100%',
         pin: true,
         scrub: 1,
       },
     });
 
     tl.fromTo('.transition-projects-line',
-      { y: 150, opacity: 0 },
+      { y: isSmall ? 80 : 150, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.3, stagger: 0.1, ease: 'none' }
     );
 
     tl.to('.transition-projects-line', {
-      letterSpacing: '0.2em',
+      letterSpacing: isSmall ? '0.08em' : '0.2em',
       opacity: 0.1,
-      scale: 1.05,
+      scale: isSmall ? 1.03 : 1.05,
       duration: 0.4,
       ease: 'none',
     }, '+=0.1');
@@ -48,7 +49,7 @@ export default function SectionTransitionProjects() {
   return (
     <section
       ref={sectionRef}
-      className="section-transition-projects h-screen flex items-center justify-center overflow-hidden relative z-10"
+      className="section-transition-projects h-screen flex items-center justify-center overflow-hidden relative z-10 px-4"
       style={{ background: '#140d27' }}
     >
       {/* Watermark */}
@@ -62,14 +63,14 @@ export default function SectionTransitionProjects() {
         </span>
       </div>
 
-      <div className="relative z-10 text-center" aria-hidden="true">
+      <div className="relative z-10 text-center max-w-full" aria-hidden="true">
         <div className="overflow-hidden">
-          <span className="transition-projects-line block font-display text-[clamp(54px,11vw,150px)] font-bold uppercase text-white leading-[1.0]">
+          <span className="transition-projects-line block font-display text-[clamp(34px,10vw,148px)] font-bold uppercase text-white leading-[1.0]">
             TOOLS I
           </span>
         </div>
         <div className="overflow-hidden mt-2">
-          <span className="transition-projects-line block font-display text-[clamp(54px,11vw,150px)] font-bold uppercase text-purple-400 leading-[1.0]">
+          <span className="transition-projects-line block font-display text-[clamp(34px,10vw,148px)] font-bold uppercase text-purple-400 leading-[1.0]">
             BUILD <span className="font-serif italic font-normal text-purple-200">WITH</span>
           </span>
         </div>

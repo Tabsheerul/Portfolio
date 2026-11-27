@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/lib/store';
 import { useScrollDirection } from '@/hooks/useScrollDirection';
+import { scrollToSection } from '@/lib/scroll';
 import NavLink from './NavLink';
 import Logo from './Logo';
 
@@ -44,22 +45,20 @@ export default function Navbar() {
 
   const handleLogoClick = (e) => {
     e.preventDefault();
-    if (window.appLenis) {
-      window.appLenis.scrollTo(0);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    scrollToSection(0, { offset: 0 });
   };
 
   return (
     <header 
       ref={navRef}
       className={cn(
-        "fixed top-0 left-0 right-0 w-full z-[9996] transition-all duration-300",
+        "fixed top-0 left-0 right-0 w-full transition-all duration-300",
         "h-[64px] lg:h-[80px]",
-        isScrolled 
-          ? "bg-[rgba(13,10,26,0.85)] backdrop-blur-[12px] border-b border-[rgba(168,85,247,0.12)]" 
-          : "bg-transparent border-transparent"
+        isMenuOpen
+          ? "z-[9998] bg-transparent border-transparent"
+          : isScrolled 
+            ? "z-[9996] bg-[rgba(13,10,26,0.85)] backdrop-blur-[12px] border-b border-[rgba(168,85,247,0.12)]" 
+            : "z-[9996] bg-transparent border-transparent"
       )}
     >
       <div className="max-w-[1400px] h-full mx-auto px-6 lg:px-12 flex items-center justify-between">

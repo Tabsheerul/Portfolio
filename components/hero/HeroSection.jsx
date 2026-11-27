@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import dynamic from 'next/dynamic';
@@ -8,39 +8,21 @@ import { useAppStore } from '@/lib/store';
 import MagneticButton from '@/components/shared/MagneticButton';
 import VenomButton from '@/components/ui/VenomButton';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { scrollToSection } from '@/lib/scroll';
 
 const HeroBackground = dynamic(() => import('./HeroBackground'), { ssr: false });
 
 export default function HeroSection() {
   const sectionRef = useRef(null);
-  const cursorBlinkRef = useRef(null);
   const isLoading = useAppStore((s) => s.isLoading);
   const isScrolled = useAppStore((s) => s.isScrolled);
   const isMobile = useMediaQuery('(max-width: 768px)');
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
-  const roleWords = ['Engineering', 'distributed', 'backends', '&', 'high-performance', 'web', 'apps'];
-  const subtitleWords = [
-    'Crafting', 'scalable', 'distributed', 'systems', 'and', 'bespoke', 'web', 'applications', 'from', 'scratch'
-  ];
+  const roleWords = ['Engineering', 'scalable', 'systems', '&', 'modern', 'web', 'architectures.'];
 
   useEffect(() => {
     setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
-
-  // Typewriter — reveals hidden letter spans one by one
-  const startTypewriter = useCallback(() => {
-    const chars = sectionRef.current?.querySelectorAll('.subtitle-char');
-    if (!chars || chars.length === 0) return;
-    let i = 0;
-    const type = () => {
-      if (i < chars.length) {
-        chars[i].style.display = 'inline-block';
-        i++;
-        setTimeout(type, 45);
-      }
-    };
-    type();
   }, []);
 
   // Hero entrance timeline
@@ -48,22 +30,15 @@ export default function HeroSection() {
     if (isLoading) return;
 
     if (prefersReducedMotion) {
-      gsap.set('.hero-pretitle, .hero-char, .hero-role-title, .hero-cta, .scroll-indicator', { opacity: 1, y: 0 });
-      gsap.set('.subtitle-char', { display: 'inline-block' });
+      gsap.set('.hero-char, .hero-role-title, .hero-cta, .scroll-indicator', { opacity: 1, y: 0 });
       return;
     }
 
-    const tl = gsap.timeline({ delay: 0.3 });
-
-    tl.fromTo('.hero-pretitle',
-      { opacity: 0, y: 24 },
-      { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }
-    );
+    const tl = gsap.timeline({ delay: 0.2 });
 
     tl.fromTo('.hero-char',
       { y: 45, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.85, stagger: 0.03, ease: 'power3.out' },
-      '-=0.4'
+      { y: 0, opacity: 1, duration: 0.85, stagger: 0.03, ease: 'power3.out' }
     );
 
     tl.fromTo('.hero-role-title',
@@ -71,8 +46,6 @@ export default function HeroSection() {
       { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
       '-=0.3'
     );
-
-    tl.add(() => { startTypewriter(); }, '-=0.2');
 
     tl.fromTo('.hero-cta',
       { opacity: 0, y: 20 },
@@ -86,15 +59,6 @@ export default function HeroSection() {
       '-=0.2'
     );
   }, { dependencies: [isLoading, prefersReducedMotion], scope: sectionRef });
-
-  // Blinking cursor
-  useGSAP(() => {
-    if (!cursorBlinkRef.current || prefersReducedMotion) return;
-    gsap.fromTo(cursorBlinkRef.current,
-      { opacity: 1 },
-      { opacity: 0, duration: 0.8, repeat: -1, yoyo: true, ease: 'power1.inOut' }
-    );
-  }, { scope: sectionRef });
 
   // Scroll indicator bounce
   useGSAP(() => {
@@ -194,7 +158,7 @@ export default function HeroSection() {
       {/* Purple particle orb background */}
       <div className="absolute inset-0 z-0">
         {!prefersReducedMotion ? (
-          <HeroBackground />
+          <HeroBackground particleCount={isMobile ? 650 : 1600} />
         ) : (
           <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, #1c1235 0%, #0d0a1a 60%)' }} />
         )}
@@ -210,29 +174,10 @@ export default function HeroSection() {
       />
 
       {/* Content — editorial layout with centered vertical rhythm */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 pt-20 md:pt-24 pb-6 md:pb-8">
-
-        {/* Eyebrow Status Badge */}
-        <div className="hero-pretitle opacity-0 mb-4 flex items-center flex-wrap gap-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/10 backdrop-blur-md shadow-[0_4px_25px_rgba(168,85,247,0.12)]">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-            </span>
-            <span className="font-mono text-[11px] md:text-[12px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
-              Available for Projects
-            </span>
-          </div>
-
-          <span className="w-8 h-[1px] bg-purple-500/30 hidden sm:inline-block" />
-
-          <span className="text-[11px] font-mono tracking-[0.16em] text-[#9b8fc4] uppercase hidden sm:inline-block">
-            Full Stack Developer &amp; Systems Architect
-          </span>
-        </div>
+      <div className="relative z-10 w-full max-w-[1400px] 2xl:max-w-[1520px] mx-auto px-5 sm:px-6 lg:px-12 pt-20 sm:pt-24 md:pt-28 pb-12">
 
         {/* Hero Headline — The Developer's Name as the Monumental Centerpiece */}
-        <h1 className="font-display leading-[0.90] mb-5 md:mb-6" style={{ perspective: '800px' }}>
+        <h1 className="font-display leading-[0.90] mb-5 md:mb-8" style={{ perspective: '800px' }}>
           {/* Line 1: "TABSHEERUL" */}
           <div className="block overflow-visible mb-1">
             <span
@@ -240,7 +185,7 @@ export default function HeroSection() {
               style={{
                 fontFamily: 'var(--font-space-grotesk), sans-serif',
                 fontWeight: 700,
-                fontSize: 'clamp(52px, 8.5vw, 128px)',
+                fontSize: 'clamp(34px, 9.2vw, 128px)',
                 color: '#f0eeff',
                 letterSpacing: '-0.02em',
                 lineHeight: 1,
@@ -257,13 +202,13 @@ export default function HeroSection() {
           </div>
 
           {/* Line 2: "HAFEEZ" */}
-          <div className="block overflow-visible flex items-center gap-3 md:gap-4">
+          <div className="block overflow-visible flex items-center gap-2.5 sm:gap-3 md:gap-4">
             <span
               className="inline-block overflow-visible"
               style={{
                 fontFamily: 'var(--font-space-grotesk), sans-serif',
                 fontWeight: 700,
-                fontSize: 'clamp(52px, 8.5vw, 128px)',
+                fontSize: 'clamp(34px, 9.2vw, 128px)',
                 color: '#a855f7',
                 letterSpacing: '-0.02em',
                 lineHeight: 1,
@@ -292,10 +237,9 @@ export default function HeroSection() {
           </div>
         </h1>
 
-        {/* Solo Coder Bio & Tagline */}
-        <div className="max-w-[720px] mt-2 mb-6">
-          {/* Role Header */}
-          <div className="hero-role-title opacity-0 text-[18px] sm:text-[20px] md:text-[22px] font-display font-semibold text-white tracking-tight leading-snug mb-2.5 flex items-center flex-wrap gap-y-1">
+        {/* Tagline */}
+        <div className="max-w-[90vw] sm:max-w-[720px] mb-6 md:mb-8">
+          <div className="hero-role-title opacity-0 text-[16px] sm:text-[19px] md:text-[23px] font-display font-medium text-white/90 tracking-tight leading-snug flex items-center flex-wrap gap-y-1">
             {roleWords.map((word, i) => (
               <span
                 key={i}
@@ -306,57 +250,10 @@ export default function HeroSection() {
               </span>
             ))}
           </div>
-
-          {/* Typewriter Subtitle */}
-          <div className="flex items-center min-h-[26px]">
-            <div className="flex items-center flex-wrap">
-              {subtitleWords.map((word, wIdx) => (
-                <span
-                  key={wIdx}
-                  className="inline-block hero-subtle-repel relative origin-center"
-                  style={{ willChange: 'transform', marginRight: '0.38em' }}
-                >
-                  {word.split('').map((char, cIdx) => (
-                    <span
-                      key={cIdx}
-                      className="subtitle-char origin-center text-[15px] md:text-[17px]"
-                      style={{
-                        display: 'none',
-                        color: '#9b8fc4',
-                        fontFamily: 'var(--font-inter), sans-serif',
-                      }}
-                    >
-                      {char}
-                    </span>
-                  ))}
-                </span>
-              ))}
-              <span
-                ref={cursorBlinkRef}
-                className="text-[17px] ml-[2px] font-light inline-block"
-                style={{ color: '#a855f7' }}
-              >
-                |
-              </span>
-            </div>
-          </div>
-
-          {/* Solo Coder Meta */}
-          <div className="flex items-center gap-3 mt-3 text-[12px] font-mono text-[#6b5f8a]">
-            <span className="flex items-center gap-1.5">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-purple-400">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              Jamshedpur, India
-            </span>
-            <span>•</span>
-            <span className="text-[#9b8fc4]">Solo Developer</span>
-          </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="hero-cta opacity-0 flex flex-wrap items-center gap-3.5 mt-8">
+        <div className="hero-cta opacity-0 flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-3 mt-2">
           <VenomButton
             label="Explore My Work"
             theme="transparent"
@@ -370,17 +267,15 @@ export default function HeroSection() {
             reach={90}
             release={150}
             onClick={() => {
-              const el = document.querySelector('#projects-header');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
+              scrollToSection('#projects-header', { offset: -80 });
             }}
           />
 
           <button
-            className="px-6 py-3.5 rounded-full border border-white/15 bg-white/[0.02] hover:bg-white/[0.06] hover:border-purple-400/50 text-[12.5px] uppercase tracking-[0.08em] font-medium text-[#f0eeff] transition-all duration-300 backdrop-blur-sm"
+            className="px-5 sm:px-6 py-3 sm:py-3.5 rounded-full border border-white/15 bg-white/[0.02] hover:bg-white/[0.06] hover:border-purple-400/50 text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.08em] font-medium text-[#f0eeff] transition-all duration-300 backdrop-blur-sm"
             data-cursor="hover"
             onClick={() => {
-              const el = document.querySelector('#contact');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
+              scrollToSection('#contact', { offset: -80 });
             }}
           >
             Let&apos;s Connect
@@ -388,13 +283,13 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll Indicator — clean bottom cue on all sizes */}
       <div
-        className="scroll-indicator opacity-0 absolute bottom-10 right-12 flex flex-col items-center transition-opacity duration-500"
+        className="scroll-indicator opacity-0 absolute bottom-6 sm:bottom-10 left-1/2 sm:left-auto -translate-x-1/2 sm:translate-x-0 sm:right-8 md:right-12 flex flex-col items-center transition-opacity duration-500"
         style={{ opacity: isScrolled ? 0 : undefined }}
       >
-        <span className="caption-mono mb-3" style={{ color: '#6b5f8a' }}>SCROLL</span>
-        <div className="w-[1px] h-[40px] relative overflow-hidden rounded-full" style={{ background: 'rgba(168,85,247,0.2)' }}>
+        <span className="caption-mono mb-2 sm:mb-3 text-[10px]" style={{ color: '#6b5f8a' }}>SCROLL</span>
+        <div className="w-[1px] h-[28px] sm:h-[40px] relative overflow-hidden rounded-full" style={{ background: 'rgba(168,85,247,0.2)' }}>
           <div className="scroll-indicator-dot absolute top-0 left-1/2 -translate-x-1/2 w-[4px] h-[4px] rounded-full" style={{ background: '#a855f7' }} />
         </div>
       </div>

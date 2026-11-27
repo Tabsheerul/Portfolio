@@ -17,6 +17,7 @@ export default function ArchitectureNode({
   onHover,
   onLeave,
   onFocus,
+  onSelect,
   description,
   nodeRadius = 50,
 }) {
@@ -65,6 +66,7 @@ export default function ArchitectureNode({
       onMouseEnter={() => onHover(id)}
       onMouseLeave={() => onLeave()}
       onFocus={() => onFocus?.(id)}
+      onClick={() => onSelect?.(id)}
       tabIndex={0}
       role="button"
       aria-label={`${label}: ${techs.join(', ')}`}

@@ -100,13 +100,13 @@ export default function Preloader() {
   }, [setIsLoading, setLoadingProgress]);
 
   return (
-    <div ref={containerRef} className="fixed inset-0 z-[9999] pointer-events-none preloader-bg flex items-center justify-center" style={{ background: '#0d0a1a' }}>
-      <div className="preloader-content flex flex-col items-center">
+    <div ref={containerRef} className="fixed inset-0 z-[9999] pointer-events-none preloader-bg flex items-center justify-center px-4" style={{ background: '#0d0a1a' }}>
+      <div className="preloader-content flex flex-col items-center max-w-full">
         {/* Name Reveal */}
-        <div className="flex space-x-[2px] overflow-hidden mb-8">
+        <div className="flex flex-wrap justify-center space-x-[1px] sm:space-x-[2px] overflow-hidden mb-6 sm:mb-8">
           {name.split('').map((char, i) => (
             <span key={i} className="inline-block overflow-hidden">
-              <span className="preloader-char inline-block font-display text-[48px] font-semibold text-white">
+              <span className="preloader-char inline-block font-display text-[clamp(22px,6vw,48px)] font-semibold text-white">
                 {char === ' ' ? '\u00A0' : char}
               </span>
             </span>
@@ -115,15 +115,15 @@ export default function Preloader() {
 
         {/* Progress Container */}
         <div className="preloader-progress-container flex flex-col items-center opacity-0">
-          <div className="preloader-counter font-mono text-[14px] text-[#666666] mb-2">
+          <div className="preloader-counter font-mono text-[13px] sm:text-[14px] text-[#666666] mb-2">
             000%
           </div>
           
-          <div className="w-[200px] h-[1px] overflow-hidden mb-4" style={{ background: 'rgba(168,85,247,0.15)' }}>
+          <div className="w-[160px] sm:w-[200px] h-[1px] overflow-hidden mb-4" style={{ background: 'rgba(168,85,247,0.15)' }}>
             <div className="preloader-bar-fill w-full h-full origin-left scale-x-0" style={{ background: 'linear-gradient(90deg, #7c3aed, #a855f7, #e879f9)' }} />
           </div>
 
-          <div className="preloader-subtitle text-[12px] uppercase tracking-[0.1em] text-[#a0a0a0] opacity-0">
+          <div className="preloader-subtitle text-[10px] sm:text-[12px] uppercase tracking-[0.1em] text-[#a0a0a0] opacity-0 text-center">
             FULL STACK DEVELOPER / SYSTEMS ARCHITECT
           </div>
         </div>
