@@ -70,45 +70,60 @@ export default function ContactInfo() {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 mt-16 z-10 relative">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-10 mt-10 md:mt-16 z-10 relative">
       {contactItems.map((item) => (
-        <div key={item.id} className="flex flex-col items-start md:items-center text-left md:text-center relative">
+        <div
+          key={item.id}
+          className="flex md:flex-col items-center md:items-center text-left md:text-center relative gap-4 md:gap-0 p-4 md:p-0 rounded-xl md:rounded-none bg-white/[0.03] md:bg-transparent border border-white/[0.07] md:border-0"
+        >
           
           {/* Tooltip */}
           {item.isCopyable && (
             <div
-              className="absolute -top-10 bg-[#a855f7] text-white text-[11px] font-semibold px-[10px] py-[4px] rounded transition-all duration-300 pointer-events-none"
+              className="absolute -top-8 right-3 md:right-auto md:-top-10 bg-[#a855f7] text-white text-[11px] font-semibold px-[10px] py-[4px] rounded transition-all duration-300 pointer-events-none"
               style={{
                 opacity: copied === item.id ? 1 : 0,
                 transform: `translateY(${copied === item.id ? 0 : 10}px)`,
               }}
               aria-hidden={copied !== item.id}
             >
-              Copied to clipboard!
+              Copied!
             </div>
           )}
 
-          <div className="text-purple-400 mb-4">
+          <div className="w-10 h-10 md:w-auto md:h-auto rounded-lg md:rounded-none bg-purple-500/10 md:bg-transparent flex items-center justify-center shrink-0 text-purple-400 md:mb-4">
             {item.icon}
           </div>
           
-          <div className="text-[12px] uppercase tracking-[0.1em] text-[#666666] mb-2 font-medium">
-            {item.label}
-          </div>
-          
-          {item.isCopyable ? (
-            <button
-              onClick={() => handleCopy(item.value, item.id)}
-              className="text-[16px] font-medium text-white hover:text-purple-300 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 focus:ring-offset-[#140d27] rounded px-2 py-1 -mx-2"
-              data-cursor="hover"
-              aria-label={`Copy ${item.label.toLowerCase()} to clipboard`}
-            >
-              {item.value}
-            </button>
-          ) : (
-            <div className="text-[16px] font-medium text-white px-2 py-1">
-              {item.value}
+          <div className="min-w-0 flex-1 md:flex-initial">
+            <div className="text-[11px] md:text-[12px] uppercase tracking-[0.1em] text-[#888888] md:text-[#666666] mb-0.5 md:mb-2 font-medium">
+              {item.label}
             </div>
+            
+            {item.isCopyable ? (
+              <button
+                onClick={() => handleCopy(item.value, item.id)}
+                className="text-[14.5px] sm:text-[15.5px] md:text-[16px] font-medium text-white hover:text-purple-300 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 focus:ring-offset-[#140d27] rounded md:px-2 md:py-1 md:-mx-2 break-all text-left md:text-center"
+                data-cursor="hover"
+                aria-label={`Copy ${item.label.toLowerCase()} to clipboard`}
+              >
+                {item.value}
+              </button>
+            ) : (
+              <div className="text-[14.5px] sm:text-[15.5px] md:text-[16px] font-medium text-white md:px-2 md:py-1">
+                {item.value}
+              </div>
+            )}
+          </div>
+
+          {item.isCopyable && (
+            <button
+              type="button"
+              onClick={() => handleCopy(item.value, item.id)}
+              className="md:hidden shrink-0 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full border border-purple-400/30 text-purple-300 bg-purple-500/10"
+            >
+              {copied === item.id ? 'Copied' : 'Copy'}
+            </button>
           )}
         </div>
       ))}

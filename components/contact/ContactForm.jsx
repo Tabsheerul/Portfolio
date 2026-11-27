@@ -66,7 +66,7 @@ export default function ContactForm() {
   const isButtonDisabled = status === 'submitting' || status === 'success';
 
   return (
-    <div className="z-10 relative max-w-[620px] mx-auto mt-16 p-7 md:p-11 bg-[#120a22]/70 border border-white/[0.08] rounded-2xl backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.5)]">
+    <div className="z-10 relative max-w-[620px] mx-auto mt-10 md:mt-16 p-5 sm:p-7 md:p-11 bg-[#120a22]/70 border border-white/[0.08] rounded-2xl backdrop-blur-xl shadow-[0_25px_60px_rgba(0,0,0,0.5)]">
       {/* Top Hairline Glow */}
       <div 
         className="absolute -top-[1px] left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-purple-500/60 to-transparent pointer-events-none" 
@@ -92,7 +92,6 @@ export default function ContactForm() {
             autoComplete="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="e.g. John Doe"
             className="w-full bg-[#0d0a1a]/60 hover:bg-[#0d0a1a]/80 focus:bg-[#0d0a1a] border border-white/10 hover:border-white/20 focus:border-purple-400/80 rounded-xl px-4 py-3.5 text-[15px] text-white placeholder:text-[#9b8fc4]/35 focus:outline-none focus:ring-1 focus:ring-purple-400/30 focus:shadow-[0_0_20px_rgba(168,85,247,0.15)] transition-all duration-300 font-sans"
           />
         </div>
@@ -114,7 +113,6 @@ export default function ContactForm() {
             autoComplete="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="e.g. john@example.com"
             className="w-full bg-[#0d0a1a]/60 hover:bg-[#0d0a1a]/80 focus:bg-[#0d0a1a] border border-white/10 hover:border-white/20 focus:border-purple-400/80 rounded-xl px-4 py-3.5 text-[15px] text-white placeholder:text-[#9b8fc4]/35 focus:outline-none focus:ring-1 focus:ring-purple-400/30 focus:shadow-[0_0_20px_rgba(168,85,247,0.15)] transition-all duration-300 font-sans"
           />
         </div>

@@ -17,9 +17,9 @@ const ICONS = {
 
 const socialLinks = [
   { name: 'GitHub', url: 'https://github.com/Tabsheerul', icon: 'Github' },
-  { name: 'LinkedIn', url: '#', icon: 'Linkedin' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/tabsheerul-hafeez/', icon: 'Linkedin' },
   { name: 'Email', url: 'mailto:tabsheerul07@gmail.com', icon: 'Mail' },
-  { name: 'Resume', url: '#', icon: 'FileText' },
+  { name: 'Resume', url: 'https://drive.google.com/file/d/12PBsrauh7I8LY7yBjK9jC1kqrmKXoKIJ/view?usp=drive_link', icon: 'FileText' },
 ];
 
 export default function SocialLinks() {
@@ -47,7 +47,7 @@ export default function SocialLinks() {
   }, { scope: containerRef });
 
   return (
-    <div ref={containerRef} className="mt-16 flex flex-row flex-wrap justify-center gap-3 md:gap-4 z-10 relative">
+    <div ref={containerRef} className="mt-10 md:mt-16 grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap sm:justify-center gap-3 md:gap-4 z-10 relative max-w-[400px] sm:max-w-none mx-auto">
       {socialLinks.map((link) => {
         const isExternal = link.url.startsWith('http');
         return (
@@ -56,7 +56,7 @@ export default function SocialLinks() {
             href={link.url}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noopener noreferrer' : undefined}
-            className="social-link-item flex items-center gap-2 px-6 py-3 border border-white/10 rounded-full bg-transparent transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-400 group"
+            className="social-link-item flex items-center justify-center gap-2 px-4 sm:px-6 py-3 border border-white/10 rounded-full bg-transparent transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-400 group"
             data-cursor="hover"
             aria-label={`Visit ${link.name}`}
             onMouseEnter={(e) => {

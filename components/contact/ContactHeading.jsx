@@ -45,7 +45,7 @@ export default function ContactHeading() {
         <StrokeRevealText
           text="LET'S TALK"
           as="h2"
-          className="font-display text-[clamp(60px,12vw,180px)] font-bold uppercase leading-[1.0]"
+          className="font-display text-[clamp(42px,11.5vw,180px)] font-bold uppercase leading-[1.0]"
           strokeColor="rgba(255,255,255,0.15)"
           fillColor="#ffffff"
           strokeWidth={1.5}
@@ -54,7 +54,7 @@ export default function ContactHeading() {
         />
       </div>
 
-      <p className="contact-subtitle text-[16px] md:text-[18px] max-w-[560px] md:mx-auto mt-6 leading-relaxed" style={{ color: '#9b8fc4' }}>
+      <p className="contact-subtitle text-[15px] md:text-[18px] max-w-full md:max-w-[560px] md:mx-auto mt-5 md:mt-6 leading-relaxed" style={{ color: '#9b8fc4' }}>
         Have a project in mind or want to collaborate? I'm open to freelance opportunities and full-time roles.
       </p>
     </div>

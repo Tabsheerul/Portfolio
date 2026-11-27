@@ -47,42 +47,42 @@ export default function RecognitionSection() {
   }, { scope: sectionRef });
 
   return (
-    <section id="recognition" ref={sectionRef} className="py-24 border-t border-purple-500/10 overflow-hidden" style={{ background: '#140d27' }}>
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <section id="recognition" ref={sectionRef} className="py-16 md:py-24 border-t border-purple-500/10 overflow-hidden" style={{ background: '#140d27' }}>
+      <div className="max-w-[1400px] 2xl:max-w-[1520px] mx-auto px-5 sm:px-6 lg:px-12">
         
         {/* Header */}
-        <div className="mb-12">
-          <span className="badge-pill mb-6 inline-block recog-caption">
+        <div className="mb-10 md:mb-12">
+          <span className="badge-pill mb-5 md:mb-6 inline-block recog-caption">
             06 / RECOGNITION
           </span>
 
-          <h2 className="font-display text-[clamp(32px,4vw,56px)] font-bold text-white uppercase leading-[1.0] mb-4">
+          <h2 className="font-display text-[clamp(28px,4vw,56px)] font-bold text-white uppercase leading-[1.05] mb-4">
             EDUCATION & <span className="font-serif italic font-normal text-purple-300">CERTIFICATIONS</span>
           </h2>
 
-          <p className="recog-subtitle text-[16px] text-[#a0a0a0] max-w-[600px]">
+          <p className="recog-subtitle text-[15px] md:text-[16px] text-[#a0a0a0] max-w-[600px]">
             Continuous learning and formal credentials that back the craft.
           </p>
         </div>
 
         {/* Content Grid */}
-        <div className="recog-grid grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12">
+        <div className="recog-grid grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 mt-8 md:mt-12">
           
           {/* Left: Education */}
           <div className="recog-edu-card h-full">
-            <GlassCard className="p-8 h-full">
-              <div className="flex items-center gap-4 mb-6">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <GlassCard className="p-6 sm:p-8 h-full">
+              <div className="flex items-center gap-3.5 sm:gap-4 mb-5 sm:mb-6">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
                   <path d={ICONS.GraduationCap} />
                 </svg>
-                <h3 className="text-[24px] font-semibold text-white">B.Tech in Computer Science</h3>
+                <h3 className="text-[20px] sm:text-[24px] font-semibold text-white leading-snug">B.Tech in Computer Science</h3>
               </div>
               
               <div className="mb-6">
-                <p className="text-[16px] text-[#a0a0a0]">Jharkhand University of Technology</p>
-                <div className="flex items-center justify-between mt-2">
-                  <p className="text-[14px] text-[#a78bfa] font-mono">2022 – 2026</p>
-                  <p className="text-[14px] text-[#a0a0a0]">CGPA: <span className="font-semibold text-white">7.33</span></p>
+                <p className="text-[15px] sm:text-[16px] text-[#a0a0a0]">Jharkhand University of Technology</p>
+                <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
+                  <p className="text-[13.5px] sm:text-[14px] text-[#a78bfa] font-mono">2022 – 2026</p>
+                  <p className="text-[13.5px] sm:text-[14px] text-[#a0a0a0]">CGPA: <span className="font-semibold text-white">7.33</span></p>
                 </div>
               </div>
 

@@ -67,12 +67,12 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative py-24 md:py-32 overflow-hidden"
+      className="relative py-16 md:py-24 lg:py-32 overflow-hidden"
       style={{ background: '#0d0a1a' }}
     >
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="max-w-[1400px] 2xl:max-w-[1520px] mx-auto px-5 sm:px-6 lg:px-12">
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 lg:gap-16 items-start">
 
           {/* ─── Left Column: About Text ─── */}
           <div>
@@ -129,9 +129,9 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* ─── Right Column: Stat Cards ─── */}
-          <div className="stat-grid grid grid-cols-2 gap-4">
-            <StatCard number="10+" label="Projects Delivered" delay={0} />
+          {/* ─── Right Column: Stat Cards (2x2 mobile, 4-across tablet, 2x2 desktop) ─── */}
+          <div className="stat-grid grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-3 sm:gap-4">
+            <StatCard number="10+" label="Projects Built" delay={0} />
             <StatCard number="7+" label="Core Technologies" delay={0.1} />
             <StatCard number="3+" label="Years of Code" delay={0.2} />
             <StatCard number="100%" label="Commitment" delay={0.3} />

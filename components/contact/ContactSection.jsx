@@ -5,7 +5,7 @@ import SocialLinks from './SocialLinks';
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="relative py-32 min-h-[90vh] overflow-hidden flex flex-col justify-center" style={{ background: '#140d27' }}>
+    <section id="contact" className="relative py-16 md:py-24 lg:py-32 min-h-[90vh] overflow-hidden flex flex-col justify-center" style={{ background: '#140d27' }}>
       
       {/* Ambient Glow Background */}
       <div 
@@ -16,7 +16,7 @@ export default function ContactSection() {
         aria-hidden="true"
       />
 
-      <div className="max-w-[1200px] mx-auto px-6 lg:px-12 w-full relative z-10">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-12 w-full relative z-10">
         <ContactHeading />
         <ContactInfo />
         <ContactForm />

@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Stats data for the freelance project
 const stats = [
-  { raw: 50, display: '50km', suffix: '', label: 'Service Radius', isNumeric: false },
+  { raw: null, display: 'Pan-India', suffix: '', label: 'Outstation Routes', isNumeric: false },
   { raw: null, display: 'Real-Time', suffix: '', label: 'Booking Dispatch', isNumeric: false },
   { raw: null, display: 'SEO', suffix: '', label: 'Optimized', isNumeric: false },
 ];
@@ -76,7 +76,7 @@ export default function FreelanceImpact() {
     <section
       id="freelance-impact"
       ref={sectionRef}
-      className="py-32 relative overflow-hidden"
+      className="py-16 md:py-24 lg:py-32 relative overflow-hidden"
       style={{ background: '#0d0a1a' }}
     >
       {/* Top accent line */}
@@ -104,9 +104,17 @@ export default function FreelanceImpact() {
 
         {/* Attribution */}
         <div className="freelance-attribution mb-12">
-          <p className="text-[14px] font-semibold text-white">Hindustan Tour &amp; Travels</p>
+          <a
+            href="https://hindustan-tour-and-travel.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-white hover:text-emerald-400 transition-colors group"
+          >
+            Hindustan Tour &amp; Travels
+            <span className="text-xs text-white/50 group-hover:text-emerald-400 transition-colors">↗</span>
+          </a>
           <p className="text-[13px] text-[#666666] uppercase tracking-[0.05em] mt-1">
-            Commercial Freelance Project — Jamshedpur, India
+            Commercial Freelance Project — Firozabad, India
           </p>
         </div>
 
@@ -114,7 +122,7 @@ export default function FreelanceImpact() {
         <div className="w-full h-[1px] bg-white/[0.06] mb-12" />
 
         {/* Stats row */}
-        <div className="freelance-stats-row flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16">
+        <div className="freelance-stats-row grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 max-w-[780px] mx-auto">
           {stats.map((stat) => (
             <div key={stat.label} className="freelance-stat">
               <FreelanceStat stat={stat} />

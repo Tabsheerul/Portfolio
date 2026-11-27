@@ -1,83 +1,92 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 // ─── Constellation data ────────────────────────────────────────────────────────
 const CONSTELLATION_DATA = [
   {
     id: 'backend',
     title: 'BACKEND ARCHITECTURE',
-    x: 0.50,
-    y: 0.22,
-    size: 17,
+    shortTitle: 'Backend',
+    x: 0.42,
+    y: 0.17,
+    size: 16.5,
     color: '#ffffff',
     glowColor: '#a855f7',
     children: [
-      { name: 'Spring Boot',         color: '#c084fc', size: 12.5, dx: -160, dy: -42 },
-      { name: 'Java 21',             color: '#e879f9', size: 12.5, dx:  155, dy: -42 },
-      { name: 'Apache Kafka',        color: '#c084fc', size: 12,   dx: -175, dy:  24 },
-      { name: 'Microservices',       color: '#e2e8f0', size: 12,   dx:  165, dy:  24 },
-      { name: 'Distributed Systems', color: '#a855f7', size: 11.5, dx:    0, dy:  68 },
-      { name: 'Hibernate / JPA',     color: '#38bdf8', size: 11,   dx: -125, dy:  98 },
-      { name: 'Spring Security',     color: '#c084fc', size: 11,   dx:  125, dy:  98 },
+      { name: 'Spring Boot',         color: '#c084fc', size: 12.5, dx: -145, dy: -48 },
+      { name: 'Java 21',             color: '#e879f9', size: 12.5, dx:  145, dy: -48 },
+      { name: 'Apache Kafka',        color: '#c084fc', size: 12,   dx: -170, dy:  16 },
+      { name: 'Microservices',       color: '#e2e8f0', size: 12,   dx:  160, dy:  16 },
+      { name: 'Distributed Systems', color: '#a855f7', size: 11.5, dx:    0, dy:  56 },
+      { name: 'Hibernate / JPA',     color: '#38bdf8', size: 11,   dx: -132, dy:  82 },
+      { name: 'Spring Security',     color: '#c084fc', size: 11,   dx:  112, dy:  78 },
     ],
   },
   {
     id: 'web',
     title: 'WEB DEVELOPMENT',
+    shortTitle: 'Web Dev',
     x: 0.74,
     y: 0.46,
-    size: 17,
+    size: 16.5,
     color: '#ffffff',
     glowColor: '#38bdf8',
     children: [
-      { name: 'React.js',         color: '#38bdf8', size: 12.5, dx: -140, dy: -38 },
-      { name: 'Next.js',          color: '#f8fafc', size: 12.5, dx:  135, dy: -35 },
-      { name: 'JavaScript',       color: '#facc15', size: 12.5, dx: -130, dy:  35 },
-      { name: 'Tailwind CSS',     color: '#38bdf8', size: 12,   dx:  130, dy:  40 },
-      { name: 'Redux',            color: '#c084fc', size: 11,   dx:  -24, dy:  72 },
-      { name: 'Three.js / GSAP',  color: '#a855f7', size: 11,   dx:   85, dy:  82 },
+      { name: 'React.js',         color: '#38bdf8', size: 12.5, dx: -118, dy: -48 },
+      { name: 'Next.js',          color: '#f8fafc', size: 12.5, dx:  124, dy: -48 },
+      { name: 'JavaScript',       color: '#facc15', size: 12.5, dx: -135, dy:  28 },
+      { name: 'Tailwind CSS',     color: '#38bdf8', size: 12,   dx:  128, dy:  28 },
+      { name: 'Redux',            color: '#c084fc', size: 11,   dx:  -38, dy:  68 },
+      { name: 'Three.js / GSAP',  color: '#a855f7', size: 11,   dx:   88, dy:  70 },
     ],
   },
   {
     id: 'data-ai',
     title: 'DATA & AI LAYER',
-    x: 0.36,
-    y: 0.74,
-    size: 16.5,
+    shortTitle: 'Data & AI',
+    x: 0.30,
+    y: 0.71,
+    size: 16,
     color: '#ffffff',
     glowColor: '#4ade80',
     children: [
-      { name: 'PostgreSQL',        color: '#60a5fa', size: 12.5, dx: -145, dy: -36 },
-      { name: 'pgVector',          color: '#4ade80', size: 12.5, dx:  140, dy: -32 },
-      { name: 'Vertex AI',         color: '#fb923c', size: 12.5, dx: -130, dy:  38 },
-      { name: 'SQL',               color: '#38bdf8', size: 12,   dx:  125, dy:  38 },
-      { name: 'Vector Embeddings', color: '#4ade80', size: 11,   dx:    0, dy:  72 },
+      { name: 'PostgreSQL',        color: '#60a5fa', size: 12.5, dx: -128, dy: -50 },
+      { name: 'pgVector',          color: '#4ade80', size: 12.5, dx:  122, dy: -50 },
+      { name: 'Vertex AI',         color: '#fb923c', size: 12.5, dx: -120, dy:  36 },
+      { name: 'SQL',               color: '#38bdf8', size: 12,   dx:  105, dy:  38 },
+      { name: 'Vector Embeddings', color: '#4ade80', size: 11,   dx:   -5, dy:  76 },
     ],
   },
   {
     id: 'devops',
     title: 'DEVOPS & SYSTEMS',
-    x: 0.75,
-    y: 0.80,
-    size: 16.5,
+    shortTitle: 'DevOps',
+    x: 0.73,
+    y: 0.72,
+    size: 16,
     color: '#ffffff',
     glowColor: '#f43f5e',
     children: [
-      { name: 'Docker',       color: '#38bdf8', size: 12.5, dx: -135, dy: -35 },
-      { name: 'Git & GitHub', color: '#f43f5e', size: 12,   dx:  135, dy: -32 },
-      { name: 'C Language',   color: '#94a3b8', size: 11.5, dx:  -80, dy:  44 },
-      { name: 'REST APIs',    color: '#c084fc', size: 11,   dx:   80, dy:  44 },
+      { name: 'Docker',       color: '#38bdf8', size: 12.5, dx: -108, dy: -52 },
+      { name: 'Git & GitHub', color: '#f43f5e', size: 12,   dx:  118, dy: -52 },
+      { name: 'C Language',   color: '#94a3b8', size: 11.5, dx:  -85, dy:  46 },
+      { name: 'REST APIs',    color: '#c084fc', size: 11,   dx:   85, dy:  46 },
     ],
   },
 ];
 
 // ─── Component ─────────────────────────────────────────────────────────────────
 export default function SkillsSection() {
-  const canvasRef   = useRef(null);
+  const canvasRef = useRef(null);
   const containerRef = useRef(null);
+  const isMobile = useMediaQuery('(max-width: 767px)');
+  const [activeClusterId, setActiveClusterId] = useState('backend');
+  const [highlightedSkill, setHighlightedSkill] = useState(null);
 
   useEffect(() => {
+    if (isMobile) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -103,33 +112,46 @@ export default function SkillsSection() {
     const rebuildNodes = () => {
       nodes = [];
       links = [];
-      const scale = Math.min(1.05, Math.max(0.72, W / 780));
+      const scale = Math.min(1.05, Math.max(0.56, W / 780));
+      const padX = Math.max(66, 82 * scale);
+      const padY = 58;
 
       CONSTELLATION_DATA.forEach((cluster, ci) => {
+        // Compress horizontal spread subtly on narrower tablet/1024px canvases so pills stay inside bounds
+        const normX = W < 660 ? 0.5 + (cluster.x - 0.5) * 0.72 : cluster.x;
+        const rawParentX = Math.min(W - padX * 1.3, Math.max(padX * 1.3, normX * W));
+        const rawParentY = Math.min(H - padY * 1.7, Math.max(padY * 1.25, cluster.y * H));
+
         const parent = {
           ...cluster,
           name: cluster.title,
+          size: Math.round(cluster.size * Math.max(0.8, Math.min(1, W / 700))),
           isMajor: true,
           seed: ci * 13,
-          x: cluster.x * W,
-          y: cluster.y * H,
-          baseX: cluster.x,
-          baseY: cluster.y,
+          x: rawParentX,
+          y: rawParentY,
+          baseX: rawParentX / Math.max(1, W),
+          baseY: rawParentY / Math.max(1, H),
           pulseT: Math.random() * Math.PI * 2,
         };
         nodes.push(parent);
 
         cluster.children.forEach((ch, i) => {
+          const targetDx = ch.dx * scale;
+          const targetDy = ch.dy * scale;
+          const clampedX = Math.min(W - padX, Math.max(padX, parent.x + targetDx));
+          const clampedY = Math.min(H - padY, Math.max(padY, parent.y + targetDy));
+
           const child = {
             ...ch,
-            size: Math.round(ch.size * Math.max(0.9, scale)),
+            size: Math.round(ch.size * Math.max(0.82, Math.min(1, scale + 0.12))),
             isMajor: false,
             parentRef: parent,
             seed: ci * 13 + i + 1,
-            curDx: ch.dx * scale,
-            curDy: ch.dy * scale,
-            x: parent.x + ch.dx * scale,
-            y: parent.y + ch.dy * scale,
+            curDx: clampedX - parent.x,
+            curDy: clampedY - parent.y,
+            x: clampedX,
+            y: clampedY,
             hovered: false,
           };
           nodes.push(child);
@@ -174,7 +196,7 @@ export default function SkillsSection() {
     resize();
     window.addEventListener('resize', resize);
 
-    // ─── Mouse with smooth lag ─────────────────────────────────────────────────
+    // ─── Mouse / Touch with smooth lag ─────────────────────────────────────────
     const mouse = { x: W * 0.5, y: H * 0.5, tx: W * 0.5, ty: H * 0.5 };
     const onMove = (e) => {
       const r = canvas.getBoundingClientRect();
@@ -182,9 +204,9 @@ export default function SkillsSection() {
       mouse.ty = e.clientY - r.top;
     };
 
-    // Track on both container and window for natural parallax response
     const container = containerRef.current || canvas.parentElement;
     container?.addEventListener('mousemove', onMove);
+    canvas.addEventListener('pointerdown', onMove);
 
     // ─── Helper: safe shadow ────────────────────────────────────────────────────
     const setShadow = (color, blur) => {
@@ -219,8 +241,8 @@ export default function SkillsSection() {
       ctx.clearRect(0, 0, W, H);
 
       // Parallax offsets
-      const ox = (mouse.x - W * 0.5) * 0.032;
-      const oy = (mouse.y - H * 0.5) * 0.032;
+      const ox = (mouse.x - W * 0.5) * 0.025;
+      const oy = (mouse.y - H * 0.5) * 0.025;
 
       // ── Draw ambient background stars (subtle galaxy depth) ─────────────────
       bgStars.forEach(st => {
@@ -234,11 +256,11 @@ export default function SkillsSection() {
       // ── Update positions ────────────────────────────────────────────────────
       nodes.forEach(n => {
         if (n.isMajor) {
-          n.x = n.baseX * W + Math.sin(time + n.seed) * 5 + ox * 1.2;
-          n.y = n.baseY * H + Math.cos(time * 0.75 + n.seed) * 5 + oy * 1.2;
+          n.x = n.baseX * W + Math.sin(time + n.seed) * 4 + ox * 1.1;
+          n.y = n.baseY * H + Math.cos(time * 0.75 + n.seed) * 4 + oy * 1.1;
         } else {
-          n.x = n.parentRef.x + (n.curDx || n.dx) + Math.sin(time * 1.1 + n.seed) * 3;
-          n.y = n.parentRef.y + (n.curDy || n.dy) + Math.cos(time * 0.9 + n.seed) * 3;
+          n.x = n.parentRef.x + (n.curDx || n.dx) + Math.sin(time * 1.1 + n.seed) * 2.5;
+          n.y = n.parentRef.y + (n.curDy || n.dy) + Math.cos(time * 0.9 + n.seed) * 2.5;
         }
         n.hovered = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 50;
       });
@@ -249,7 +271,6 @@ export default function SkillsSection() {
         const { source: s, target: t } = link;
 
         if (link.isCross) {
-          // Dashed gradient cross-cluster link
           ctx.save();
           const grad = ctx.createLinearGradient(s.x, s.y, t.x, t.y);
           grad.addColorStop(0, `${s.glowColor || '#a855f7'}22`);
@@ -264,7 +285,6 @@ export default function SkillsSection() {
           ctx.setLineDash([]);
           ctx.restore();
         } else {
-          // Solid link with subtle glow
           ctx.save();
           const grad = ctx.createLinearGradient(s.x, s.y, t.x, t.y);
           grad.addColorStop(0, `${s.glowColor || '#38bdf8'}20`);
@@ -286,7 +306,6 @@ export default function SkillsSection() {
         const hov = n.hovered;
 
         if (n.isMajor) {
-          // ── Outer ambient halo ─────────────────────────────────────────────
           const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, hov ? 54 : 40);
           halo.addColorStop(0, `${n.glowColor}2a`);
           halo.addColorStop(1, `${n.glowColor}00`);
@@ -295,7 +314,6 @@ export default function SkillsSection() {
           ctx.fillStyle = halo;
           ctx.fill();
 
-          // ── Pulse ring ─────────────────────────────────────────────────────
           n.pulseT += 0.025;
           const pr = 14 + Math.abs(Math.sin(n.pulseT)) * 12;
           ctx.beginPath();
@@ -306,7 +324,6 @@ export default function SkillsSection() {
           ctx.stroke();
           clearShadow();
 
-          // ── Core dot ───────────────────────────────────────────────────────
           setShadow(n.glowColor, hov ? 22 : 12);
           ctx.beginPath();
           ctx.arc(n.x, n.y, hov ? 5 : 3.5, 0, Math.PI * 2);
@@ -314,7 +331,6 @@ export default function SkillsSection() {
           ctx.fill();
           clearShadow();
 
-          // ── Major Cluster Title ───────────────────────────────────────────
           ctx.save();
           ctx.font = `700 ${n.size}px "Space Grotesk","Outfit","Inter",sans-serif`;
           ctx.textAlign = 'center';
@@ -326,26 +342,23 @@ export default function SkillsSection() {
           ctx.restore();
 
         } else {
-          // ── Skill chip (pill label) ────────────────────────────────────────
           ctx.save();
           ctx.font = `${hov ? 600 : 400} ${hov ? n.size + 1 : n.size}px "Space Grotesk","Outfit","Inter",sans-serif`;
           ctx.textBaseline = 'middle';
           ctx.textAlign = 'center';
           const metrics = ctx.measureText(n.name);
-          const padX = 11, padY = 5.5;
-          const chipW = metrics.width + padX * 2;
-          const chipH = n.size + padY * 2;
+          const padChipX = 11, padChipY = 5.5;
+          const chipW = metrics.width + padChipX * 2;
+          const chipH = n.size + padChipY * 2;
           const cx = n.x - chipW / 2;
           const cy = n.y - chipH / 2;
 
-          // Pill background (clean dark glass)
           ctx.globalAlpha = hov ? 0.28 : 0.14;
           roundRect(cx, cy, chipW, chipH, chipH / 2);
           ctx.fillStyle = n.color;
           ctx.fill();
           ctx.globalAlpha = 1;
 
-          // Pill border
           setShadow(n.color, hov ? 14 : 0);
           roundRect(cx, cy, chipW, chipH, chipH / 2);
           ctx.strokeStyle = hov ? n.color : `${n.color}55`;
@@ -353,7 +366,6 @@ export default function SkillsSection() {
           ctx.stroke();
           clearShadow();
 
-          // Label text (clean and uncluttered, no overlapping dots)
           setShadow(hov ? n.color : 'transparent', hov ? 8 : 0);
           ctx.fillStyle = hov ? '#ffffff' : n.color;
           ctx.fillText(n.name, n.x, n.y);
@@ -370,18 +382,21 @@ export default function SkillsSection() {
     return () => {
       window.removeEventListener('resize', resize);
       container?.removeEventListener('mousemove', onMove);
+      canvas.removeEventListener('pointerdown', onMove);
       cancelAnimationFrame(animId);
     };
-  }, []);
+  }, [isMobile]);
+
+  const activeCluster = CONSTELLATION_DATA.find((c) => c.id === activeClusterId) || CONSTELLATION_DATA[0];
 
   return (
     <section
       id="skills-header"
       ref={containerRef}
-      className="relative py-20 lg:py-24 overflow-hidden"
+      className="relative py-16 md:py-20 lg:py-24 overflow-hidden"
       style={{ background: '#0d0a1a' }}
     >
-      {/* ── Multi-layer ambient background glows (diffuse across the whole section) ── */}
+      {/* ── Multi-layer ambient background glows ── */}
       <div
         className="pointer-events-none absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full blur-[160px] opacity-[0.14]"
         style={{ background: 'radial-gradient(circle, #a855f7 0%, transparent 70%)' }}
@@ -395,29 +410,29 @@ export default function SkillsSection() {
         style={{ background: 'radial-gradient(circle, #c084fc 0%, transparent 70%)' }}
       />
 
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[640px]">
+      <div className="max-w-[1400px] 2xl:max-w-[1520px] mx-auto px-5 sm:px-6 lg:px-12 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[auto] lg:min-h-[640px]">
 
           {/* ── Left: Code-tag styled bio ─────────────────────────────────── */}
-          <div className="lg:col-span-5 space-y-3.5 select-none">
+          <div className="lg:col-span-5 space-y-3 sm:space-y-3.5 select-none">
             {/* <body> */}
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[13px] text-amber-400 font-medium tracking-wider">&lt;body&gt;</span>
-              <div className="h-1 w-20 rounded-full bg-gray-600/40" />
-              <div className="h-1 w-24 rounded-full" style={{ background: 'linear-gradient(to right,#f97316,#ec4899)' }} />
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <span className="font-mono text-[12px] sm:text-[13px] text-amber-400 font-medium tracking-wider shrink-0">&lt;body&gt;</span>
+              <div className="h-1 w-14 sm:w-20 rounded-full bg-gray-600/40" />
+              <div className="h-1 w-16 sm:w-24 rounded-full" style={{ background: 'linear-gradient(to right,#f97316,#ec4899)' }} />
             </div>
 
             {/* <h1> */}
-            <div className="flex items-center gap-3 pl-4">
-              <span className="font-mono text-[13px] text-purple-400 font-medium tracking-wider">&lt;h1&gt;</span>
-              <div className="h-1 w-32 rounded-full" style={{ background: 'linear-gradient(to right,#a855f7,#6366f1,#3b82f6)' }} />
-              <div className="h-1 w-12 rounded-full bg-cyan-400" />
+            <div className="flex items-center gap-2.5 sm:gap-3 pl-3 sm:pl-4">
+              <span className="font-mono text-[12px] sm:text-[13px] text-purple-400 font-medium tracking-wider shrink-0">&lt;h1&gt;</span>
+              <div className="h-1 w-20 sm:w-32 rounded-full" style={{ background: 'linear-gradient(to right,#a855f7,#6366f1,#3b82f6)' }} />
+              <div className="h-1 w-10 sm:w-12 rounded-full bg-cyan-400" />
             </div>
 
             {/* Skills headline */}
-            <div className="pl-7 py-1">
+            <div className="pl-5 sm:pl-7 py-1">
               <h2
-                className="text-[clamp(48px,5.5vw,80px)] font-extrabold tracking-tight leading-none"
+                className="text-[clamp(44px,5.5vw,80px)] font-extrabold tracking-tight leading-none"
                 style={{
                   background: 'linear-gradient(135deg, #ffffff 30%, #c084fc 70%, #38bdf8 100%)',
                   WebkitBackgroundClip: 'text',
@@ -430,71 +445,164 @@ export default function SkillsSection() {
             </div>
 
             {/* </h1> */}
-            <div className="flex items-center gap-3 pl-4">
-              <span className="font-mono text-[13px] text-purple-400 font-medium tracking-wider">&lt;/h1&gt;</span>
-              <div className="h-1 w-28 rounded-full" style={{ background: 'linear-gradient(to right,#a855f7,#3b82f6)' }} />
-              <div className="h-1 w-24 rounded-full" style={{ background: 'linear-gradient(to right,#22d3ee,#14b8a6)' }} />
+            <div className="flex items-center gap-2.5 sm:gap-3 pl-3 sm:pl-4">
+              <span className="font-mono text-[12px] sm:text-[13px] text-purple-400 font-medium tracking-wider shrink-0">&lt;/h1&gt;</span>
+              <div className="h-1 w-20 sm:w-28 rounded-full" style={{ background: 'linear-gradient(to right,#a855f7,#3b82f6)' }} />
+              <div className="h-1 w-16 sm:w-24 rounded-full" style={{ background: 'linear-gradient(to right,#22d3ee,#14b8a6)' }} />
             </div>
 
             {/* <p> */}
-            <div className="flex items-center gap-3 pl-4">
-              <span className="font-mono text-[13px] text-emerald-400 font-medium tracking-wider">&lt;p&gt;</span>
-              <div className="h-1 w-40 rounded-full" style={{ background: 'linear-gradient(to right,#4ade80,#a3e635,#facc15)' }} />
+            <div className="flex items-center gap-2.5 sm:gap-3 pl-3 sm:pl-4">
+              <span className="font-mono text-[12px] sm:text-[13px] text-emerald-400 font-medium tracking-wider shrink-0">&lt;p&gt;</span>
+              <div className="h-1 w-28 sm:w-40 rounded-full" style={{ background: 'linear-gradient(to right,#4ade80,#a3e635,#facc15)' }} />
             </div>
 
             {/* Description */}
-            <div className="pl-7 py-2 max-w-[480px]">
-              <p className="text-[15px] md:text-[16px] leading-relaxed font-light" style={{ color: 'rgba(203,213,225,0.85)' }}>
+            <div className="pl-5 sm:pl-7 py-2 max-w-[480px]">
+              <p className="text-[14.5px] sm:text-[15px] md:text-[16px] leading-relaxed font-light" style={{ color: 'rgba(203,213,225,0.85)' }}>
                 My skills span enterprise backend architectures, distributed systems, responsive web interfaces, and modern vector AI. I absorb information rapidly and stay in constant pursuit of skills that make me a well-rounded software engineer.
               </p>
             </div>
 
             {/* </p> */}
-            <div className="flex items-center gap-3 pl-4">
-              <span className="font-mono text-[13px] text-emerald-400 font-medium tracking-wider">&lt;/p&gt;</span>
-              <div className="h-1 w-60 rounded-full" style={{ background: 'linear-gradient(to right,#fb923c,#f43f5e,#d946ef)' }} />
+            <div className="flex items-center gap-2.5 sm:gap-3 pl-3 sm:pl-4">
+              <span className="font-mono text-[12px] sm:text-[13px] text-emerald-400 font-medium tracking-wider shrink-0">&lt;/p&gt;</span>
+              <div className="h-1 flex-1 max-w-[180px] sm:max-w-[240px] rounded-full" style={{ background: 'linear-gradient(to right,#fb923c,#f43f5e,#d946ef)' }} />
             </div>
 
             {/* </body> */}
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[13px] text-amber-400 font-medium tracking-wider">&lt;/body&gt;</span>
-              <div className="h-1 w-24 rounded-full" style={{ background: 'linear-gradient(to right,#22d3ee,#3b82f6)' }} />
-              <div className="h-1 w-14 rounded-full bg-gray-600/40" />
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <span className="font-mono text-[12px] sm:text-[13px] text-amber-400 font-medium tracking-wider shrink-0">&lt;/body&gt;</span>
+              <div className="h-1 w-16 sm:w-24 rounded-full" style={{ background: 'linear-gradient(to right,#22d3ee,#3b82f6)' }} />
+              <div className="h-1 w-10 sm:w-14 rounded-full bg-gray-600/40" />
             </div>
 
             {/* Stat pills */}
-            <div className="flex flex-wrap gap-3 pt-4 pl-2">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 pt-4 sm:pl-2">
               {[
                 { label: '4+', sub: 'clusters' },
                 { label: '25+', sub: 'technologies' },
-                { label: '3+', sub: 'years exp.' },
+                { label: '3+', sub: 'years coding' },
               ].map(({ label, sub }) => (
-                <div key={sub} className="flex flex-col items-center px-5 py-2.5 rounded-xl border"
+                <div key={sub} className="flex flex-col items-center px-3 sm:px-5 py-2.5 rounded-xl border"
                   style={{
                     background: 'rgba(168,85,247,0.06)',
                     borderColor: 'rgba(168,85,247,0.2)',
                   }}>
-                  <span className="font-bold text-[22px] leading-none" style={{ color: '#c084fc' }}>{label}</span>
-                  <span className="font-mono text-[10px] tracking-widest uppercase mt-0.5" style={{ color: 'rgba(148,163,184,0.7)' }}>{sub}</span>
+                  <span className="font-bold text-[19px] sm:text-[22px] leading-none" style={{ color: '#c084fc' }}>{label}</span>
+                  <span className="font-mono text-[9px] sm:text-[10px] tracking-widest uppercase mt-1 text-center" style={{ color: 'rgba(148,163,184,0.7)' }}>{sub}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* ── Right: Seamless Constellation Galaxy Canvas (No box container) ── */}
-          <div
-            className="lg:col-span-7 relative h-[600px] md:h-[680px] w-full flex items-center justify-center pointer-events-auto"
-            style={{
-              maskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
-            }}
-          >
-            <canvas
-              ref={canvasRef}
-              className="w-full h-full"
-              style={{ display: 'block', background: 'transparent' }}
-            />
-          </div>
+          {/* ── Right: Mobile Unique Constellation Cluster Explorer (< 768px) OR Desktop Galaxy Canvas (>= 768px) ── */}
+          {isMobile ? (
+            <div className="lg:col-span-7 mt-2 space-y-4">
+              {/* Cluster Selector Pills */}
+              <div className="grid grid-cols-2 gap-2">
+                {CONSTELLATION_DATA.map((cluster) => {
+                  const isActive = cluster.id === activeCluster.id;
+                  return (
+                    <button
+                      key={cluster.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveClusterId(cluster.id);
+                        setHighlightedSkill(null);
+                      }}
+                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left transition-all duration-300"
+                      style={{
+                        backgroundColor: isActive ? `${cluster.glowColor}1a` : 'rgba(255,255,255,0.025)',
+                        borderColor: isActive ? `${cluster.glowColor}80` : 'rgba(255,255,255,0.08)',
+                        boxShadow: isActive ? `0 0 20px -6px ${cluster.glowColor}60` : 'none',
+                      }}
+                    >
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0 transition-transform duration-300"
+                        style={{
+                          backgroundColor: cluster.glowColor,
+                          boxShadow: isActive ? `0 0 10px ${cluster.glowColor}` : 'none',
+                          transform: isActive ? 'scale(1.2)' : 'scale(1)',
+                        }}
+                      />
+                      <span className={`font-mono text-[11px] uppercase tracking-wider truncate ${isActive ? 'text-white font-semibold' : 'text-white/55'}`}>
+                        {cluster.shortTitle}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Active Constellation Star Panel */}
+              <div
+                className="relative rounded-2xl border p-5 overflow-hidden"
+                style={{
+                  background: `radial-gradient(circle at 50% 0%, ${activeCluster.glowColor}1a 0%, rgba(16,11,32,0.9) 70%)`,
+                  borderColor: `${activeCluster.glowColor}40`,
+                }}
+              >
+                {/* Decorative constellation node pulse + header */}
+                <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.06]">
+                  <div className="flex items-center gap-2.5">
+                    <span className="relative flex h-3 w-3">
+                      <span
+                        className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                        style={{ backgroundColor: activeCluster.glowColor }}
+                      />
+                      <span
+                        className="relative inline-flex rounded-full h-3 w-3"
+                        style={{ backgroundColor: activeCluster.glowColor }}
+                      />
+                    </span>
+                    <h3 className="font-display text-[13px] font-bold tracking-[0.12em] uppercase text-white">
+                      {activeCluster.title}
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[10px] text-white/40">
+                    {activeCluster.children.length} nodes
+                  </span>
+                </div>
+
+                {/* Interactive Glowing Skill Orbit Chips */}
+                <div className="flex flex-wrap gap-2">
+                  {activeCluster.children.map((skill) => {
+                    const isPicked = highlightedSkill === skill.name;
+                    return (
+                      <button
+                        key={skill.name}
+                        type="button"
+                        onClick={() => setHighlightedSkill(isPicked ? null : skill.name)}
+                        className="px-3.5 py-2 rounded-full font-display text-[12.5px] transition-all duration-300 border active:scale-95"
+                        style={{
+                          color: isPicked ? '#ffffff' : skill.color,
+                          backgroundColor: isPicked ? `${skill.color}38` : `${skill.color}16`,
+                          borderColor: isPicked ? skill.color : `${skill.color}48`,
+                          boxShadow: isPicked ? `0 0 18px ${skill.color}55` : 'none',
+                        }}
+                      >
+                        {skill.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div
+              className="lg:col-span-7 relative h-[560px] md:h-[640px] lg:h-[620px] xl:h-[680px] w-full flex items-center justify-center pointer-events-auto"
+              style={{
+                maskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
+                WebkitMaskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
+              }}
+            >
+              <canvas
+                ref={canvasRef}
+                className="w-full h-full"
+                style={{ display: 'block', background: 'transparent' }}
+              />
+            </div>
+          )}
 
         </div>
       </div>
