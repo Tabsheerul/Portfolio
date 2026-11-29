@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import dynamic from 'next/dynamic';
@@ -8,6 +8,7 @@ import { useAppStore } from '@/lib/store';
 import MagneticButton from '@/components/shared/MagneticButton';
 import VenomButton from '@/components/ui/VenomButton';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { scrollToSection } from '@/lib/scroll';
 
 const HeroBackground = dynamic(() => import('./HeroBackground'), { ssr: false });
@@ -17,13 +18,9 @@ export default function HeroSection() {
   const isLoading = useAppStore((s) => s.isLoading);
   const isScrolled = useAppStore((s) => s.isScrolled);
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const roleWords = ['Engineering', 'scalable', 'systems', '&', 'modern', 'web', 'architectures.'];
-
-  useEffect(() => {
-    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
 
   // Hero entrance timeline
   useGSAP(() => {

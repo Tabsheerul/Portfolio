@@ -53,7 +53,7 @@ export default function RecognitionSection() {
         {/* Header */}
         <div className="mb-10 md:mb-12">
           <span className="badge-pill mb-5 md:mb-6 inline-block recog-caption">
-            06 / RECOGNITION
+            05 / RECOGNITION
           </span>
 
           <h2 className="font-display text-[clamp(28px,4vw,56px)] font-bold text-white uppercase leading-[1.05] mb-4">

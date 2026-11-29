@@ -1,21 +1,18 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import GlassCard from '@/components/shared/GlassCard';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function StatCard({ number, label, delay = 0 }) {
   const cardRef = useRef(null);
   const numberRef = useRef(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useGSAP(() => {
     if (!numberRef.current || !cardRef.current) return;

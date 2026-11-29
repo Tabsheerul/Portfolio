@@ -69,7 +69,7 @@ export default function ProjectsHeader() {
           />
           <span
             ref={arrowsRef}
-            className="inline-block font-display text-[clamp(32px,6vw,80px)] font-bold leading-[1.0] select-none hidden sm:inline-block"
+            className="hidden sm:inline-block font-display text-[clamp(32px,6vw,80px)] font-bold leading-[1.0] select-none"
             style={{ color: '#a855f7' }}
           >
             ⟶⟶

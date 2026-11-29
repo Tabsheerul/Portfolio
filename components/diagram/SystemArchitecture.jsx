@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useMemo, useEffect } from 'react';
+import { useRef, useState, useMemo } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
@@ -10,6 +10,7 @@ import ConnectionLine from './ConnectionLine';
 import DataPacket from './DataPacket';
 import ScrollRevealText from '@/components/shared/ScrollRevealText';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
@@ -131,11 +132,7 @@ export default function SystemArchitecture() {
   const [packetsVisible, setPacketsVisible] = useState(false);
   const [tooltipData, setTooltipData] = useState(null);
   const isMobile = useMediaQuery('(max-width: 767px)');
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   const viewBox = isMobile ? '0 0 600 940' : '0 0 1000 600';
   const nodeRadius = isMobile ? 46 : 50;
@@ -289,6 +286,9 @@ export default function SystemArchitecture() {
           <p className="arch-subtitle text-[15px] md:text-[18px] text-[#a0a0a0] max-w-[600px] mx-auto leading-relaxed">
             Every layer engineered to work in harmony — from frontend pixels to AI-powered backends.
           </p>
+          <span className="lg:hidden inline-block mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-purple-300/60">
+            Tap any node to inspect
+          </span>
         </div>
 
         {/* ─── All Screens: Interactive SVG Network Diagram (portrait topology on Mobile, landscape on Tablet/Laptop/PC) ─── */}

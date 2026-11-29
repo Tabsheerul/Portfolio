@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/lib/store';
@@ -32,7 +33,8 @@ export default function Navbar() {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          setActiveSection(`#${entry.target.id}`);
+          const id = entry.target.id === 'projects-list' ? 'projects-header' : entry.target.id;
+          setActiveSection(`#${id}`);
         }
       });
     }, { rootMargin: '-20% 0px -80% 0px' }); // Trigger when section is near top
@@ -64,7 +66,7 @@ export default function Navbar() {
       <div className="max-w-[1400px] 2xl:max-w-[1600px] h-full mx-auto px-5 sm:px-6 lg:px-12 flex items-center justify-between">
         
         {/* Logo */}
-        <a 
+        <Link
           href="/" 
           onClick={handleLogoClick}
           className="relative z-[9999]"
@@ -72,14 +74,14 @@ export default function Navbar() {
           aria-label="Muhammad Tabsheerul Hafeez Ans - Home"
         >
           <Logo />
-        </a>
+        </Link>
 
         {/* Tablet & Desktop Nav */}
         <nav className="hidden md:flex items-center space-x-2 lg:space-x-3">
           <NavLink href="#projects-header" isActive={activeSection === '#projects-header'}>Work</NavLink>
           <NavLink href="#about" isActive={activeSection === '#about'}>About</NavLink>
           <NavLink href="#skills-header" isActive={activeSection === '#skills-header'}>Skills</NavLink>
-          <NavLink href="#contact" isButton={true} isActive={activeSection === '#contact'}>Let's Talk</NavLink>
+          <NavLink href="#contact" isButton={true} isActive={activeSection === '#contact'}>Let&apos;s Talk</NavLink>
         </nav>
 
         {/* Mobile Hamburger Button */}

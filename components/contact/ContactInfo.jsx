@@ -77,10 +77,10 @@ export default function ContactInfo() {
           className="flex md:flex-col items-center md:items-center text-left md:text-center relative gap-4 md:gap-0 p-4 md:p-0 rounded-xl md:rounded-none bg-white/[0.03] md:bg-transparent border border-white/[0.07] md:border-0"
         >
           
-          {/* Tooltip */}
+          {/* Tooltip (desktop/tablet; mobile uses the inline Copy/Copied pill) */}
           {item.isCopyable && (
             <div
-              className="absolute -top-8 right-3 md:right-auto md:-top-10 bg-[#a855f7] text-white text-[11px] font-semibold px-[10px] py-[4px] rounded transition-all duration-300 pointer-events-none"
+              className="hidden md:block absolute -top-10 bg-[#a855f7] text-white text-[11px] font-semibold px-[10px] py-[4px] rounded transition-all duration-300 pointer-events-none"
               style={{
                 opacity: copied === item.id ? 1 : 0,
                 transform: `translateY(${copied === item.id ? 0 : 10}px)`,

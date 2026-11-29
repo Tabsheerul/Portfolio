@@ -4,6 +4,12 @@ import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
+// Deterministic pseudo-random helper so useMemo stays pure
+function seededRandom(seed) {
+  const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
 // ─────────────────────────────────────────────
 // Generates a soft circular glowing star sprite texture
 // ─────────────────────────────────────────────
@@ -61,9 +67,9 @@ function StarField({ count = 1600 }) {
 
     for (let i = 0; i < count; i++) {
       // Broad distribution across the full viewport with 3D depth
-      const x = (Math.random() - 0.5) * 28;
-      const y = (Math.random() - 0.5) * 18;
-      const z = (Math.random() - 0.5) * 14 - 1; // z from -8 to +6
+      const x = (seededRandom(i * 7 + 1) - 0.5) * 28;
+      const y = (seededRandom(i * 7 + 2) - 0.5) * 18;
+      const z = (seededRandom(i * 7 + 3) - 0.5) * 14 - 1; // z from -8 to +6
 
       const i3 = i * 3;
       pos[i3] = x;
@@ -75,9 +81,9 @@ function StarField({ count = 1600 }) {
       origPos[i3 + 2] = z;
 
       // Pick color from celestial palette
-      const color = starPalette[Math.floor(Math.random() * starPalette.length)];
+      const color = starPalette[Math.floor(seededRandom(i * 7 + 4) * starPalette.length)];
       // Subtle brightness variation
-      const brightness = 0.75 + Math.random() * 0.45;
+      const brightness = 0.75 + seededRandom(i * 7 + 5) * 0.45;
       col[i3] = Math.min(1, color.r * brightness);
       col[i3 + 1] = Math.min(1, color.g * brightness);
       col[i3 + 2] = Math.min(1, color.b * brightness);
@@ -87,8 +93,8 @@ function StarField({ count = 1600 }) {
       baseCol[i3 + 2] = col[i3 + 2];
 
       // Twinkle parameters
-      tw[i * 2] = 1.0 + Math.random() * 2.5; // speed
-      tw[i * 2 + 1] = Math.random() * Math.PI * 2; // phase offset
+      tw[i * 2] = 1.0 + seededRandom(i * 7 + 6) * 2.5; // speed
+      tw[i * 2 + 1] = seededRandom(i * 7 + 7) * Math.PI * 2; // phase offset
     }
 
     return {
@@ -184,11 +190,11 @@ function DeepCosmicDust({ count = 600 }) {
     ];
 
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 36;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 24;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 16 - 3;
+      pos[i * 3] = (seededRandom(i * 5 + 101) - 0.5) * 36;
+      pos[i * 3 + 1] = (seededRandom(i * 5 + 102) - 0.5) * 24;
+      pos[i * 3 + 2] = (seededRandom(i * 5 + 103) - 0.5) * 16 - 3;
 
-      const c = dustColors[Math.floor(Math.random() * dustColors.length)];
+      const c = dustColors[Math.floor(seededRandom(i * 5 + 104) * dustColors.length)];
       col[i * 3] = c.r;
       col[i * 3 + 1] = c.g;
       col[i * 3 + 2] = c.b;

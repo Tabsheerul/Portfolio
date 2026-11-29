@@ -47,19 +47,29 @@ export default function ContactForm() {
     if (status === 'submitting') return;
 
     setStatus('submitting');
-    
-    // Mock API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    const success = Math.random() > 0.05; // 95% success rate
-    
-    if (success) {
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || 'Failed to send');
+      }
+
+      if (data.mode === 'mailto' && data.mailtoUrl) {
+        window.location.href = data.mailtoUrl;
+      }
+
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
-      setTimeout(() => setStatus('idle'), 3000);
-    } else {
+      setTimeout(() => setStatus('idle'), 3500);
+    } catch {
       setStatus('error');
-      setTimeout(() => setStatus('idle'), 3000);
+      setTimeout(() => setStatus('idle'), 3500);
     }
   };
 

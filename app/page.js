@@ -9,6 +9,7 @@ import SkillsSection from '@/components/skills/SkillsSection';
 import FreelanceImpact from '@/components/testimonials/FreelanceImpact';
 import RecognitionSection from '@/components/recognition/RecognitionSection';
 import ContactSection from '@/components/contact/ContactSection';
+import Footer from '@/components/shared/Footer';
 
 export default function Home() {
   return (
@@ -29,6 +30,7 @@ export default function Home() {
       
       {/* PART 4 */}
       <ContactSection />
+      <Footer />
     </>
   );
 }

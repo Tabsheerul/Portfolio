@@ -416,6 +416,7 @@ export default function SkillsSection() {
 
           {/* ── Left: Code-tag styled bio ─────────────────────────────────── */}
           <div className="lg:col-span-5 space-y-3 sm:space-y-3.5 select-none">
+            <span className="badge-pill mb-2 inline-block">04 / TECH STACK</span>
             {/* <body> */}
             <div className="flex items-center gap-2.5 sm:gap-3">
               <span className="font-mono text-[12px] sm:text-[13px] text-amber-400 font-medium tracking-wider shrink-0">&lt;body&gt;</span>
@@ -505,6 +506,9 @@ export default function SkillsSection() {
               WebkitMaskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
             }}
           >
+            <span className="lg:hidden pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 z-10 font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/35 whitespace-nowrap">
+              Tap any star to highlight
+            </span>
             <canvas
               ref={canvasRef}
               className="w-full h-full"

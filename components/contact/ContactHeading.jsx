@@ -1,20 +1,17 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import StrokeRevealText from '@/components/shared/StrokeRevealText';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ContactHeading() {
   const containerRef = useRef(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  }, []);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useGSAP(() => {
     if (!containerRef.current || prefersReducedMotion) return;
@@ -38,7 +35,7 @@ export default function ContactHeading() {
 
   return (
     <div ref={containerRef} className="text-left md:text-center z-10 relative">
-      <span className="badge-pill mb-6 inline-block contact-caption">05 / GET IN TOUCH</span>
+      <span className="badge-pill mb-6 inline-block contact-caption">06 / GET IN TOUCH</span>
 
       {/* LET'S TALK — stroke fill-on-scroll, centred on md+ */}
       <div className="flex md:justify-center">
@@ -55,7 +52,7 @@ export default function ContactHeading() {
       </div>
 
       <p className="contact-subtitle text-[15px] md:text-[18px] max-w-full md:max-w-[560px] md:mx-auto mt-5 md:mt-6 leading-relaxed" style={{ color: '#9b8fc4' }}>
-        Have a project in mind or want to collaborate? I'm open to freelance opportunities and full-time roles.
+        Have a project in mind or want to collaborate? I&apos;m open to freelance opportunities and full-time roles.
       </p>
     </div>
   );
