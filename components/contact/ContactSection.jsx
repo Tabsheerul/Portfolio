@@ -26,16 +26,34 @@ export default function ContactSection() {
         <SocialLinks />
       </div>
 
-      {/* Small Back to Top button at bottom-right of Let's Talk section */}
+      {/* Modern, eye-catching Back to Top button at bottom-right of Let's Talk section */}
       <button
         type="button"
         onClick={() => scrollToSection(0, { offset: 0 })}
         data-cursor="hover"
         aria-label="Back to top"
-        className="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 z-20 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-purple-300/75 hover:text-white transition-colors px-3 py-1.5 rounded-full border border-purple-400/20 hover:border-purple-400/50 bg-[#0d0a1a]/70 backdrop-blur-sm"
+        className="group absolute bottom-5 right-5 sm:bottom-8 sm:right-8 z-20 inline-flex items-center gap-2.5 px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full border border-purple-400/35 hover:border-purple-400/75 bg-[#120a24]/85 hover:bg-[#1a0f33]/95 backdrop-blur-md shadow-[0_0_24px_rgba(168,85,247,0.18)] hover:shadow-[0_0_32px_rgba(168,85,247,0.38)] transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
       >
-        <span>Top</span>
-        <span aria-hidden="true">↑</span>
+        <span className="font-mono text-[11px] sm:text-[11.5px] uppercase tracking-[0.15em] text-purple-100/90 group-hover:text-white font-medium">
+          Back to Top
+        </span>
+        <span className="w-6 h-6 rounded-full bg-purple-500/20 border border-purple-400/35 flex items-center justify-center text-purple-300 group-hover:text-white group-hover:bg-purple-500/35 transition-all duration-300">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="transition-transform duration-300 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          >
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+          </svg>
+        </span>
       </button>
     </section>
   );
