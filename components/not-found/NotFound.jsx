@@ -44,7 +44,7 @@ export default function NotFound() {
           PAGE NOT FOUND
         </h2>
         <p className="text-[16px] text-[#a0a0a0] max-w-[400px] mb-8 leading-relaxed">
-          The page you're looking for doesn't exist or has been moved.
+          The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
 
         <Link href="/" tabIndex={-1}>

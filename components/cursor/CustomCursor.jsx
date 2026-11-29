@@ -1,25 +1,22 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useAppStore } from '@/lib/store';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 export default function CustomCursor() {
   const { cursorVariant, cursorText } = useAppStore();
   const innerDotRef = useRef(null);
   const outerRingRef = useRef(null);
   const textRef = useRef(null);
-  const [isTouch, setIsTouch] = useState(false);
+  const isTouchDevice = useMediaQuery('(hover: none)');
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const isTouch = isTouchDevice || prefersReducedMotion;
 
   useEffect(() => {
-    // Detect touch device or reduced motion
-    const isTouchDevice = 'ontouchstart' in window || window.matchMedia('(hover: none)').matches;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    
-    if (isTouchDevice || prefersReducedMotion) {
-      setIsTouch(true);
-      return;
-    }
+    if (isTouch) return;
 
     const xToInner = gsap.quickTo(innerDotRef.current, 'x', { duration: 0, ease: 'none' });
     const yToInner = gsap.quickTo(innerDotRef.current, 'y', { duration: 0, ease: 'none' });
@@ -49,7 +46,7 @@ export default function CustomCursor() {
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
     };
-  }, []);
+  }, [isTouch]);
 
   // Handle visual state changes based on variant
   useEffect(() => {
