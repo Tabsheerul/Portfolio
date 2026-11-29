@@ -14,13 +14,13 @@ const CONSTELLATION_DATA = [
     color: '#ffffff',
     glowColor: '#a855f7',
     children: [
-      { name: 'Spring Boot',         color: '#c084fc', size: 12.5, dx: -145, dy: -48 },
-      { name: 'Java 21',             color: '#e879f9', size: 12.5, dx:  145, dy: -48 },
-      { name: 'Apache Kafka',        color: '#c084fc', size: 12,   dx: -170, dy:  16 },
-      { name: 'Microservices',       color: '#e2e8f0', size: 12,   dx:  160, dy:  16 },
-      { name: 'Distributed Systems', color: '#a855f7', size: 11.5, dx:    0, dy:  56 },
-      { name: 'Hibernate / JPA',     color: '#38bdf8', size: 11,   dx: -132, dy:  82 },
-      { name: 'Spring Security',     color: '#c084fc', size: 11,   dx:  112, dy:  78 },
+      { name: 'Spring Boot',         color: '#c084fc', size: 12.5, dx: -145, dy: -48, mdx: -76, mdy: -56 },
+      { name: 'Java 21',             color: '#e879f9', size: 12.5, dx:  145, dy: -48, mdx:  76, mdy: -56 },
+      { name: 'Apache Kafka',        color: '#c084fc', size: 12,   dx: -170, dy:  16, mdx: -86, mdy:  28 },
+      { name: 'Microservices',       color: '#e2e8f0', size: 12,   dx:  160, dy:  16, mdx:  86, mdy:  28 },
+      { name: 'Distributed Systems', color: '#a855f7', size: 11.5, dx:    0, dy:  56, mdx:   0, mdy:  68 },
+      { name: 'Hibernate / JPA',     color: '#38bdf8', size: 11,   dx: -132, dy:  82, mdx: -80, mdy: 108 },
+      { name: 'Spring Security',     color: '#c084fc', size: 11,   dx:  112, dy:  78, mdx:  80, mdy: 108 },
     ],
   },
   {
@@ -33,12 +33,12 @@ const CONSTELLATION_DATA = [
     color: '#ffffff',
     glowColor: '#38bdf8',
     children: [
-      { name: 'React.js',         color: '#38bdf8', size: 12.5, dx: -118, dy: -48 },
-      { name: 'Next.js',          color: '#f8fafc', size: 12.5, dx:  124, dy: -48 },
-      { name: 'JavaScript',       color: '#facc15', size: 12.5, dx: -135, dy:  28 },
-      { name: 'Tailwind CSS',     color: '#38bdf8', size: 12,   dx:  128, dy:  28 },
-      { name: 'Redux',            color: '#c084fc', size: 11,   dx:  -38, dy:  68 },
-      { name: 'Three.js / GSAP',  color: '#a855f7', size: 11,   dx:   88, dy:  70 },
+      { name: 'React.js',         color: '#38bdf8', size: 12.5, dx: -118, dy: -48, mdx: -74, mdy: -56 },
+      { name: 'Next.js',          color: '#f8fafc', size: 12.5, dx:  124, dy: -48, mdx:  74, mdy: -56 },
+      { name: 'JavaScript',       color: '#facc15', size: 12.5, dx: -135, dy:  28, mdx: -80, mdy:  32 },
+      { name: 'Tailwind CSS',     color: '#38bdf8', size: 12,   dx:  128, dy:  28, mdx:  80, mdy:  32 },
+      { name: 'Redux',            color: '#c084fc', size: 11,   dx:  -38, dy:  68, mdx: -72, mdy:  74 },
+      { name: 'Three.js / GSAP',  color: '#a855f7', size: 11,   dx:   88, dy:  70, mdx:  72, mdy:  74 },
     ],
   },
   {
@@ -51,11 +51,11 @@ const CONSTELLATION_DATA = [
     color: '#ffffff',
     glowColor: '#4ade80',
     children: [
-      { name: 'PostgreSQL',        color: '#60a5fa', size: 12.5, dx: -128, dy: -50 },
-      { name: 'pgVector',          color: '#4ade80', size: 12.5, dx:  122, dy: -50 },
-      { name: 'Vertex AI',         color: '#fb923c', size: 12.5, dx: -120, dy:  36 },
-      { name: 'SQL',               color: '#38bdf8', size: 12,   dx:  105, dy:  38 },
-      { name: 'Vector Embeddings', color: '#4ade80', size: 11,   dx:   -5, dy:  76 },
+      { name: 'PostgreSQL',        color: '#60a5fa', size: 12.5, dx: -128, dy: -50, mdx: -76, mdy: -56 },
+      { name: 'pgVector',          color: '#4ade80', size: 12.5, dx:  122, dy: -50, mdx:  76, mdy: -56 },
+      { name: 'Vertex AI',         color: '#fb923c', size: 12.5, dx: -120, dy:  36, mdx: -72, mdy:  34 },
+      { name: 'SQL',               color: '#38bdf8', size: 12,   dx:  105, dy:  38, mdx:  72, mdy:  34 },
+      { name: 'Vector Embeddings', color: '#4ade80', size: 11,   dx:   -5, dy:  76, mdx:   0, mdy:  76 },
     ],
   },
   {
@@ -68,10 +68,10 @@ const CONSTELLATION_DATA = [
     color: '#ffffff',
     glowColor: '#f43f5e',
     children: [
-      { name: 'Docker',       color: '#38bdf8', size: 12.5, dx: -108, dy: -52 },
-      { name: 'Git & GitHub', color: '#f43f5e', size: 12,   dx:  118, dy: -52 },
-      { name: 'C Language',   color: '#94a3b8', size: 11.5, dx:  -85, dy:  46 },
-      { name: 'REST APIs',    color: '#c084fc', size: 11,   dx:   85, dy:  46 },
+      { name: 'Docker',       color: '#38bdf8', size: 12.5, dx: -108, dy: -52, mdx: -72, mdy: -56 },
+      { name: 'Git & GitHub', color: '#f43f5e', size: 12,   dx:  118, dy: -52, mdx:  72, mdy: -56 },
+      { name: 'C Language',   color: '#94a3b8', size: 11.5, dx:  -85, dy:  46, mdx: -72, mdy:  40 },
+      { name: 'REST APIs',    color: '#c084fc', size: 11,   dx:   85, dy:  46, mdx:  72, mdy:  40 },
     ],
   },
 ];
@@ -108,16 +108,15 @@ export default function SkillsSection() {
       nodes = [];
       links = [];
       const isNarrow = W < 500;
-      const scale = isNarrow ? Math.max(0.46, W / 740) : Math.min(1.05, Math.max(0.56, W / 860));
-      const scaleY = isNarrow ? 0.88 : scale;
+      const scale = isNarrow ? Math.max(0.85, W / 380) : Math.min(1.05, Math.max(0.56, W / 860));
       const padX = isNarrow ? 56 : Math.max(68, 76 * scale);
-      const padY = isNarrow ? 52 : 74;
+      const padY = isNarrow ? 44 : 74;
 
       const mobileCoords = [
-        { x: 0.50, y: 0.14 },
-        { x: 0.50, y: 0.38 },
-        { x: 0.50, y: 0.62 },
-        { x: 0.50, y: 0.86 },
+        { x: 0.50, y: 0.13 },
+        { x: 0.50, y: 0.40 },
+        { x: 0.50, y: 0.65 },
+        { x: 0.50, y: 0.87 },
       ];
 
       CONSTELLATION_DATA.forEach((cluster, ci) => {
@@ -129,7 +128,7 @@ export default function SkillsSection() {
         const parent = {
           ...cluster,
           name: cluster.title,
-          size: Math.round(cluster.size * Math.max(0.76, Math.min(1, W / 700))),
+          size: Math.round(cluster.size * (isNarrow ? 0.78 : Math.max(0.76, Math.min(1, W / 700)))),
           isMajor: true,
           seed: ci * 13,
           x: rawParentX,
@@ -141,14 +140,14 @@ export default function SkillsSection() {
         nodes.push(parent);
 
         cluster.children.forEach((ch, i) => {
-          const targetDx = ch.dx * scale;
-          const targetDy = ch.dy * scaleY;
+          const targetDx = isNarrow ? ch.mdx * scale : ch.dx * scale;
+          const targetDy = isNarrow ? ch.mdy : ch.dy * scale;
           const clampedX = Math.min(W - padX, Math.max(padX, parent.x + targetDx));
           const clampedY = Math.min(H - padY, Math.max(padY, parent.y + targetDy));
 
           const child = {
             ...ch,
-            size: Math.round(ch.size * Math.max(0.82, Math.min(1, scale + 0.12))),
+            size: Math.round(ch.size * (isNarrow ? 0.86 : Math.max(0.82, Math.min(1, scale + 0.12)))),
             isMajor: false,
             parentRef: parent,
             seed: ci * 13 + i + 1,
@@ -500,7 +499,7 @@ export default function SkillsSection() {
 
           {/* ── Right: Interactive Galaxy Constellation Canvas across ALL screen sizes ── */}
           <div
-            className="lg:col-span-7 relative h-[760px] sm:h-[640px] md:h-[640px] lg:h-[620px] xl:h-[680px] w-full flex items-center justify-center pointer-events-auto"
+            className="lg:col-span-7 relative h-[920px] sm:h-[680px] md:h-[640px] lg:h-[620px] xl:h-[680px] w-full flex items-center justify-center pointer-events-auto"
             style={{
               maskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
               WebkitMaskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
