@@ -50,15 +50,15 @@ export default function StatCard({ number, label, delay = 0 }) {
 
   return (
     <div ref={cardRef} className="stat-card" style={{ '--delay': `${delay}s` }}>
-      <GlassCard className="flex flex-col justify-center min-h-[120px] sm:min-h-[140px] lg:min-h-[160px] p-4 sm:p-6 lg:p-8 text-center">
+      <GlassCard className="flex flex-col justify-center h-full min-h-[104px] sm:min-h-[116px] lg:min-h-[136px] p-3.5 sm:p-4 lg:p-6 text-center">
         <span
           ref={numberRef}
-          className="font-display text-[36px] sm:text-[44px] lg:text-[56px] font-bold text-white mb-1.5 sm:mb-2 leading-none"
+          className="font-display text-[30px] sm:text-[36px] lg:text-[46px] font-bold text-white mb-1 sm:mb-1.5 leading-none"
           aria-label={`${number} ${label}`}
         >
           0
         </span>
-        <span className="text-[11px] sm:text-[12px] lg:text-[13px] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-[#a0a0a0] font-medium">
+        <span className="text-[10px] sm:text-[11px] lg:text-[12px] uppercase tracking-[0.07em] sm:tracking-[0.09em] text-[#a0a0a0] font-medium leading-tight">
           {label}
         </span>
       </GlassCard>
