@@ -61,7 +61,7 @@ export default function Navbar() {
             : "z-[9996] bg-transparent border-transparent"
       )}
     >
-      <div className="max-w-[1400px] h-full mx-auto px-6 lg:px-12 flex items-center justify-between">
+      <div className="max-w-[1400px] 2xl:max-w-[1600px] h-full mx-auto px-5 sm:px-6 lg:px-12 flex items-center justify-between">
         
         {/* Logo */}
         <a 
@@ -74,8 +74,8 @@ export default function Navbar() {
           <Logo />
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center space-x-3">
+        {/* Tablet & Desktop Nav */}
+        <nav className="hidden md:flex items-center space-x-2 lg:space-x-3">
           <NavLink href="#projects-header" isActive={activeSection === '#projects-header'}>Work</NavLink>
           <NavLink href="#about" isActive={activeSection === '#about'}>About</NavLink>
           <NavLink href="#skills-header" isActive={activeSection === '#skills-header'}>Skills</NavLink>

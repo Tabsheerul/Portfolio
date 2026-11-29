@@ -70,12 +70,12 @@ export default function AboutSection() {
       className="relative py-16 md:py-24 lg:py-32 overflow-hidden"
       style={{ background: '#0d0a1a' }}
     >
-      <div className="max-w-[1400px] 2xl:max-w-[1520px] mx-auto px-5 sm:px-6 lg:px-12">
+      <div className="max-w-[1400px] pc:max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12">
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 pc:grid-cols-12 gap-10 md:gap-12 lg:gap-16 items-start">
 
           {/* ─── Left Column: About Text ─── */}
-          <div>
+          <div className="pc:col-span-7">
             <span className="badge-pill mb-6 inline-block">02 / ABOUT ME</span>
 
             <AboutText />
@@ -129,8 +129,8 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* ─── Right Column: Stat Cards (2x2 mobile, 4-across tablet, 2x2 desktop) ─── */}
-          <div className="stat-grid grid grid-cols-2 md:grid-cols-4 lg:grid-cols-2 gap-3 sm:gap-4">
+          {/* ─── Right Column: Stat Cards (balanced 2x2 Bento across Mobile, Tablet, Laptop & PC) ─── */}
+          <div className="pc:col-span-5 stat-grid grid grid-cols-2 gap-3.5 sm:gap-4 md:gap-5">
             <StatCard number="10+" label="Projects Built" delay={0} />
             <StatCard number="7+" label="Core Technologies" delay={0.1} />
             <StatCard number="3+" label="Years of Code" delay={0.2} />

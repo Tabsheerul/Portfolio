@@ -134,13 +134,13 @@ export default function ProjectCard({ project, index, total, compact = false }) 
         }}
       />
 
-      {/* Large watermark number */}
+      {/* Large watermark number — top-right on Tablet so it never collides with text, centered-right on Laptop/PC */}
       <div
         ref={numberRef}
-        className="pointer-events-none absolute right-6 lg:right-12 top-1/2 -translate-y-1/2 select-none hidden sm:block"
+        className="pointer-events-none absolute right-8 top-16 lg:top-1/2 lg:-translate-y-1/2 lg:right-12 select-none hidden sm:block"
         aria-hidden="true"
         style={{
-          fontSize: 'clamp(160px, 22vw, 320px)',
+          fontSize: 'clamp(130px, 20vw, 320px)',
           fontWeight: 900,
           color: 'transparent',
           WebkitTextStroke: `1px ${project.accentColor}15`,
@@ -160,7 +160,7 @@ export default function ProjectCard({ project, index, total, compact = false }) 
       {/* Card content grid:
           Tablet (< lg)  — image top (order-1), content bottom (order-2)
           Laptop/PC (lg+) — content left (lg:order-1), image right (lg:order-2) */}
-      <div className="relative z-10 w-full max-w-[1300px] 2xl:max-w-[1480px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-8 lg:gap-14 xl:gap-20 items-center">
+      <div className="relative z-10 w-full max-w-[1300px] pc:max-w-[1540px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-7 md:gap-8 lg:gap-14 pc:gap-24 items-center">
 
         {/* Image: order-1 on tablet, order-2 on laptop/PC */}
         <div ref={imageRef} className="lg:col-span-7 relative order-1 lg:order-2 max-w-[680px] lg:max-w-none mx-auto w-full">

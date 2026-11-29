@@ -434,7 +434,8 @@ export default function SystemArchitecture() {
           </div>
         ) : (
         /* ─── Tablet / Laptop / PC: Interactive SVG Network Diagram ─── */
-        <div className="relative w-full">
+        <div className="relative w-full pc:grid pc:grid-cols-12 pc:gap-8 pc:items-center">
+          <div className="relative w-full pc:col-span-9">
           <svg
             ref={svgRef}
             width="100%"
@@ -522,10 +523,10 @@ export default function SystemArchitecture() {
             })}
           </svg>
 
-          {/* HTML Tooltip overlay */}
+          {/* Laptop floating tooltip (hidden on tablet/PC where dedicated inspector bars handle it) */}
           {tooltipData && (
             <div
-              className="absolute pointer-events-none z-20 transition-opacity duration-200"
+              className="hidden lg:block pc:hidden absolute pointer-events-none z-20 transition-opacity duration-200"
               style={{
                 left: `${(tooltipData.x / 1000) * 100}%`,
                 top: `${(tooltipData.y / 600) * 100 - 12}%`,
@@ -533,7 +534,7 @@ export default function SystemArchitecture() {
               }}
             >
               <div
-                className="bg-[#0d0a1a]/90 backdrop-blur-[12px] border border-white/[0.12] rounded-lg p-3.5 md:p-4 max-w-[220px] md:max-w-[240px] shadow-2xl"
+                className="bg-[#0d0a1a]/90 backdrop-blur-[12px] border border-white/[0.12] rounded-lg p-3.5 md:p-4 max-w-[240px] shadow-2xl"
                 style={{ borderLeft: `2px solid ${tooltipData.accentColor}` }}
               >
                 <h4 className="font-display text-[13px] md:text-[14px] font-semibold text-white mb-1">
@@ -545,6 +546,73 @@ export default function SystemArchitecture() {
               </div>
             </div>
           )}
+          </div>
+
+          {/* Tablet (768-1023px) & PC (1440px+): Dedicated Node Inspector HUD */}
+          {(() => {
+            const inspected = tooltipData || nodesData.find((n) => n.id === 'backend');
+            const linked = nodeConnections[inspected.id] || [];
+            const inspectorCard = (
+              <div
+                className="rounded-2xl border border-white/10 bg-[#140d27]/85 backdrop-blur-xl p-5 shadow-2xl"
+                style={{ borderLeft: `3px solid ${inspected.accentColor}` }}
+              >
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+                    {tooltipData ? 'Active Node' : 'Tap or Hover Node'}
+                  </span>
+                  <span
+                    className="w-2 h-2 rounded-full"
+                    style={{ backgroundColor: inspected.accentColor, boxShadow: `0 0 10px ${inspected.accentColor}` }}
+                  />
+                </div>
+                <h4 className="font-display text-[17px] font-bold text-white mb-1.5">
+                  {inspected.label}
+                </h4>
+                <p className="text-[13px] text-white/65 leading-relaxed mb-4">
+                  {inspected.description}
+                </p>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  {inspected.techs.map((t) => (
+                    <span
+                      key={t}
+                      className="font-mono text-[10px] px-2.5 py-1 rounded-full border"
+                      style={{
+                        color: '#f0eeff',
+                        backgroundColor: `${inspected.accentColor}15`,
+                        borderColor: `${inspected.accentColor}35`,
+                      }}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div className="pt-3 border-t border-white/[0.06] flex flex-wrap items-center gap-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-white/35 mr-1">Links:</span>
+                  {linked.map((cid) => {
+                    const target = nodesData.find((n) => n.id === cid);
+                    return target ? (
+                      <button
+                        key={cid}
+                        type="button"
+                        onClick={() => handleNodeHover(cid)}
+                        className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 hover:border-white/30 transition-colors"
+                        style={{ color: target.accentColor }}
+                      >
+                        {target.label}
+                      </button>
+                    ) : null;
+                  })}
+                </div>
+              </div>
+            );
+            return (
+              <>
+                <div className="mt-6 block lg:hidden">{inspectorCard}</div>
+                <div className="hidden pc:block pc:col-span-3">{inspectorCard}</div>
+              </>
+            );
+          })()}
         </div>
         )}
       </div>

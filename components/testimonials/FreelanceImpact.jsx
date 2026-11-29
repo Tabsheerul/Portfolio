@@ -84,7 +84,7 @@ export default function FreelanceImpact() {
         className="freelance-divider absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-purple-500/30 to-transparent origin-left"
       />
 
-      <div className="max-w-[1000px] mx-auto px-6 lg:px-12 text-center">
+      <div className="max-w-[1000px] pc:max-w-[1180px] mx-auto px-5 sm:px-6 lg:px-12 text-center">
 
         {/* Caption */}
         <span className="badge-pill mb-8 inline-block">
@@ -121,8 +121,8 @@ export default function FreelanceImpact() {
         {/* Thin divider */}
         <div className="w-full h-[1px] bg-white/[0.06] mb-12" />
 
-        {/* Stats row */}
-        <div className="freelance-stats-row grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 max-w-[780px] mx-auto">
+        {/* Stats row — 3-col bento pills on mobile, clean editorial columns on tablet+ */}
+        <div className="freelance-stats-row grid grid-cols-1 xs:grid-cols-3 gap-4 sm:gap-8 md:gap-12 max-w-[780px] mx-auto">
           {stats.map((stat) => (
             <div key={stat.label} className="freelance-stat">
               <FreelanceStat stat={stat} />

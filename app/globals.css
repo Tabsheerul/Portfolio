@@ -16,8 +16,9 @@
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), 'Playfair Display', Georgia, serif;
 
-  /* Custom xs breakpoint for very small screens */
+  /* Custom breakpoints */
   --breakpoint-xs: 480px;
+  --breakpoint-pc: 1440px;
 }
 
 :root {

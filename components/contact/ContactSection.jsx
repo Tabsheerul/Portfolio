@@ -16,7 +16,7 @@ export default function ContactSection() {
         aria-hidden="true"
       />
 
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-6 lg:px-12 w-full relative z-10">
+      <div className="max-w-[1200px] pc:max-w-[1360px] mx-auto px-5 sm:px-6 lg:px-12 w-full relative z-10">
         <ContactHeading />
         <ContactInfo />
         <ContactForm />

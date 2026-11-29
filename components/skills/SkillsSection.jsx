@@ -112,15 +112,16 @@ export default function SkillsSection() {
     const rebuildNodes = () => {
       nodes = [];
       links = [];
-      const scale = Math.min(1.05, Math.max(0.56, W / 780));
-      const padX = Math.max(66, 82 * scale);
-      const padY = 58;
+      const scale = Math.min(1.05, Math.max(0.56, W / 860));
+      const padX = Math.max(68, 76 * scale);
+      const padY = 74;
 
       CONSTELLATION_DATA.forEach((cluster, ci) => {
-        // Compress horizontal spread subtly on narrower tablet/1024px canvases so pills stay inside bounds
-        const normX = W < 660 ? 0.5 + (cluster.x - 0.5) * 0.72 : cluster.x;
-        const rawParentX = Math.min(W - padX * 1.3, Math.max(padX * 1.3, normX * W));
-        const rawParentY = Math.min(H - padY * 1.7, Math.max(padY * 1.25, cluster.y * H));
+        // Keep horizontal cluster separation clean on Tablet while gently centering vertical bounds
+        const normX = cluster.x;
+        const normY = W < 760 ? 0.48 + (cluster.y - 0.5) * 0.80 : cluster.y;
+        const rawParentX = Math.min(W - padX * 1.35, Math.max(padX * 1.35, normX * W));
+        const rawParentY = Math.min(H - padY * 1.65, Math.max(padY * 1.2, normY * H));
 
         const parent = {
           ...cluster,
@@ -410,7 +411,7 @@ export default function SkillsSection() {
         style={{ background: 'radial-gradient(circle, #c084fc 0%, transparent 70%)' }}
       />
 
-      <div className="max-w-[1400px] 2xl:max-w-[1520px] mx-auto px-5 sm:px-6 lg:px-12 relative z-10">
+      <div className="max-w-[1400px] pc:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[auto] lg:min-h-[640px]">
 
           {/* ── Left: Code-tag styled bio ─────────────────────────────────── */}

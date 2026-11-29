@@ -48,7 +48,7 @@ export default function RecognitionSection() {
 
   return (
     <section id="recognition" ref={sectionRef} className="py-16 md:py-24 border-t border-purple-500/10 overflow-hidden" style={{ background: '#140d27' }}>
-      <div className="max-w-[1400px] 2xl:max-w-[1520px] mx-auto px-5 sm:px-6 lg:px-12">
+      <div className="max-w-[1400px] pc:max-w-[1600px] mx-auto px-5 sm:px-6 lg:px-12">
         
         {/* Header */}
         <div className="mb-10 md:mb-12">
@@ -99,8 +99,8 @@ export default function RecognitionSection() {
             </GlassCard>
           </div>
 
-          {/* Right: Certifications */}
-          <div className="flex flex-col gap-4">
+          {/* Right: Certifications (2-col on tablet for balanced symmetry, stacked on mobile & laptop/PC) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col gap-4">
             
             {/* Cert 1 */}
             <div 
