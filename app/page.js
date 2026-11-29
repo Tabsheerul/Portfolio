@@ -11,7 +11,6 @@ const SkillsSection = dynamic(() => import('@/components/skills/SkillsSection'))
 const FreelanceImpact = dynamic(() => import('@/components/testimonials/FreelanceImpact'));
 const RecognitionSection = dynamic(() => import('@/components/recognition/RecognitionSection'));
 const ContactSection = dynamic(() => import('@/components/contact/ContactSection'));
-const Footer = dynamic(() => import('@/components/shared/Footer'));
 
 export default function Home() {
   return (
@@ -32,7 +31,6 @@ export default function Home() {
       
       {/* PART 4 */}
       <ContactSection />
-      <Footer />
     </>
   );
 }

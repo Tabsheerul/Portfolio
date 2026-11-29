@@ -1,7 +1,10 @@
+'use client';
+
 import ContactHeading from './ContactHeading';
 import ContactInfo from './ContactInfo';
 import ContactForm from './ContactForm';
 import SocialLinks from './SocialLinks';
+import { scrollToSection } from '@/lib/scroll';
 
 export default function ContactSection() {
   return (
@@ -22,6 +25,18 @@ export default function ContactSection() {
         <ContactForm />
         <SocialLinks />
       </div>
+
+      {/* Small Back to Top button at bottom-right of Let's Talk section */}
+      <button
+        type="button"
+        onClick={() => scrollToSection(0, { offset: 0 })}
+        data-cursor="hover"
+        aria-label="Back to top"
+        className="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 z-20 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-purple-300/75 hover:text-white transition-colors px-3 py-1.5 rounded-full border border-purple-400/20 hover:border-purple-400/50 bg-[#0d0a1a]/70 backdrop-blur-sm"
+      >
+        <span>Top</span>
+        <span aria-hidden="true">↑</span>
+      </button>
     </section>
   );
 }
