@@ -137,7 +137,7 @@ function StarField({ count = 1600 }) {
   });
 
   return (
-    <points ref={pointsRef}>
+    <points key={count} ref={pointsRef}>
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
@@ -205,7 +205,7 @@ function DeepCosmicDust({ count = 600 }) {
   });
 
   return (
-    <points ref={meshRef}>
+    <points key={count} ref={meshRef}>
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"

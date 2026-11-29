@@ -128,7 +128,6 @@ export default function SystemArchitecture() {
   const sectionRef = useRef(null);
   const svgRef = useRef(null);
   const [activeNode, setActiveNode] = useState(null);
-  const [selectedMobileNode, setSelectedMobileNode] = useState('backend');
   const [packetsVisible, setPacketsVisible] = useState(false);
   const [tooltipData, setTooltipData] = useState(null);
   const isMobile = useMediaQuery('(max-width: 767px)');
@@ -138,13 +137,13 @@ export default function SystemArchitecture() {
     setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }, []);
 
-  const viewBox = '0 0 1000 600';
-  const nodeRadius = 50;
+  const viewBox = isMobile ? '0 0 600 940' : '0 0 1000 600';
+  const nodeRadius = isMobile ? 46 : 50;
 
-  // Get position for desktop/tablet SVG diagram
+  // Get position for responsive SVG diagram (portrait topology on mobile, landscape on tablet/laptop/PC)
   const getPos = (node) => ({
-    x: node.x,
-    y: node.y,
+    x: isMobile ? node.mobileX : node.x,
+    y: isMobile ? node.mobileY : node.y,
   });
 
   // Memoize paths
@@ -152,8 +151,14 @@ export default function SystemArchitecture() {
     return connectionsData.map((conn) => {
       const from = nodesData.find((n) => n.id === conn.from);
       const to = nodesData.find((n) => n.id === conn.to);
-      const fPos = { x: from.x, y: from.y };
-      const tPos = { x: to.x, y: to.y };
+      const fPos = {
+        x: isMobile ? from.mobileX : from.x,
+        y: isMobile ? from.mobileY : from.y,
+      };
+      const tPos = {
+        x: isMobile ? to.mobileX : to.x,
+        y: isMobile ? to.mobileY : to.y,
+      };
 
       // Return loops (msg-be, ai-be) curve outward
       const isReturn = conn.id === 'msg-be' || conn.id === 'ai-be';
@@ -163,7 +168,7 @@ export default function SystemArchitecture() {
         pathD: generatePath(fPos.x, fPos.y, tPos.x, tPos.y, isReturn),
       };
     });
-  }, []);
+  }, [isMobile]);
 
   // Handle hover / tap tooltip
   const handleNodeHover = (nodeId) => {
@@ -286,160 +291,11 @@ export default function SystemArchitecture() {
           </p>
         </div>
 
-        {/* ─── Mobile Unique UI (< 768px): Interactive Neural Pipeline Explorer ─── */}
-        {isMobile ? (
-          <div className="relative pl-5 space-y-3.5">
-            {/* Vertical Glowing Spine */}
-            <div
-              className="absolute left-[11px] top-4 bottom-4 w-[2px] rounded-full"
-              style={{
-                background: 'linear-gradient(180deg, #c084fc 0%, #818cf8 25%, #e879f9 50%, #f472b6 75%, #38bdf8 100%)',
-                boxShadow: '0 0 12px rgba(168,85,247,0.45)',
-              }}
-              aria-hidden="true"
-            />
-
-            {nodesData.map((node, idx) => {
-              const isSelected = selectedMobileNode === node.id;
-              const connectedIds = nodeConnections[node.id] || [];
-              const isLinkedToSelected =
-                selectedMobileNode &&
-                selectedMobileNode !== node.id &&
-                (nodeConnections[selectedMobileNode]?.includes(node.id) || connectedIds.includes(selectedMobileNode));
-
-              return (
-                <div key={node.id} className="relative pl-4">
-                  {/* Spine Node Beacon */}
-                  <span
-                    className="absolute -left-[15px] top-5 w-3 h-3 rounded-full border-2 transition-all duration-300"
-                    style={{
-                      backgroundColor: isSelected ? node.accentColor : '#0d0a1a',
-                      borderColor: node.accentColor,
-                      boxShadow: isSelected || isLinkedToSelected ? `0 0 12px ${node.accentColor}` : 'none',
-                      transform: isSelected ? 'scale(1.25)' : 'scale(1)',
-                    }}
-                    aria-hidden="true"
-                  />
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedMobileNode(isSelected ? null : node.id)}
-                    className="w-full text-left rounded-2xl p-4 transition-all duration-300 border backdrop-blur-md"
-                    style={{
-                      background: isSelected
-                        ? `linear-gradient(135deg, ${node.accentColor}16 0%, rgba(20,13,39,0.92) 100%)`
-                        : isLinkedToSelected
-                          ? `rgba(168,85,247,0.08)`
-                          : 'rgba(255,255,255,0.025)',
-                      borderColor: isSelected
-                        ? `${node.accentColor}75`
-                        : isLinkedToSelected
-                          ? `${node.accentColor}40`
-                          : 'rgba(255,255,255,0.07)',
-                      boxShadow: isSelected ? `0 8px 28px -8px ${node.accentColor}35` : 'none',
-                    }}
-                    aria-expanded={isSelected}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div
-                          className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border"
-                          style={{
-                            backgroundColor: `${node.accentColor}14`,
-                            borderColor: `${node.accentColor}35`,
-                          }}
-                        >
-                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={node.accentColor} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                            <path d={ICON_PATHS[node.icon]} />
-                          </svg>
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono text-[10px] text-white/35">0{idx + 1}</span>
-                            <h3 className="font-display text-[14px] font-bold tracking-wide text-white truncate">
-                              {node.label}
-                            </h3>
-                          </div>
-                          {!isSelected && (
-                            <p className="text-[11px] text-white/45 truncate mt-0.5">
-                              {node.techs.join(' · ')}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
-                        {isLinkedToSelected && (
-                          <span
-                            className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full"
-                            style={{ backgroundColor: `${node.accentColor}20`, color: node.accentColor }}
-                          >
-                            Linked
-                          </span>
-                        )}
-                        <span
-                          className={`text-white/40 text-xs transition-transform duration-300 ${isSelected ? 'rotate-180 text-white' : ''}`}
-                        >
-                          ▾
-                        </span>
-                      </div>
-                    </div>
-
-                    {isSelected && (
-                      <div className="mt-3.5 pt-3.5 border-t border-white/[0.07] space-y-3">
-                        <p className="text-[13px] text-white/75 leading-relaxed">
-                          {node.description}
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {node.techs.map((tech) => (
-                            <span
-                              key={tech}
-                              className="font-mono text-[10.5px] px-2.5 py-1 rounded-full border"
-                              style={{
-                                color: '#f0eeff',
-                                backgroundColor: `${node.accentColor}15`,
-                                borderColor: `${node.accentColor}35`,
-                              }}
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                        {connectedIds.length > 0 && (
-                          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                            <span className="text-[10px] font-mono uppercase tracking-wider text-white/35 mr-1">
-                              Syncs with:
-                            </span>
-                            {connectedIds.map((cid) => {
-                              const target = nodesData.find((n) => n.id === cid);
-                              if (!target) return null;
-                              return (
-                                <span
-                                  key={cid}
-                                  className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/10"
-                                  style={{ color: target.accentColor }}
-                                >
-                                  {target.label}
-                                </span>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
-        /* ─── Tablet / Laptop / PC: Interactive SVG Network Diagram ─── */
-        <div className="relative w-full pc:grid pc:grid-cols-12 pc:gap-8 pc:items-center">
-          <div className="relative w-full pc:col-span-9">
+        {/* ─── All Screens: Interactive SVG Network Diagram (portrait topology on Mobile, landscape on Tablet/Laptop/PC) ─── */}
+        <div className="relative w-full">
           <svg
             ref={svgRef}
-            width="100%"
-            height="100%"
+            className="w-full h-auto block"
             viewBox={viewBox}
             preserveAspectRatio="xMidYMid meet"
             role="img"
@@ -523,98 +379,38 @@ export default function SystemArchitecture() {
             })}
           </svg>
 
-          {/* Laptop floating tooltip (hidden on tablet/PC where dedicated inspector bars handle it) */}
-          {tooltipData && (
-            <div
-              className="hidden lg:block pc:hidden absolute pointer-events-none z-20 transition-opacity duration-200"
-              style={{
-                left: `${(tooltipData.x / 1000) * 100}%`,
-                top: `${(tooltipData.y / 600) * 100 - 12}%`,
-                transform: 'translate(-50%, -110%)',
-              }}
-            >
-              <div
-                className="bg-[#0d0a1a]/90 backdrop-blur-[12px] border border-white/[0.12] rounded-lg p-3.5 md:p-4 max-w-[240px] shadow-2xl"
-                style={{ borderLeft: `2px solid ${tooltipData.accentColor}` }}
-              >
-                <h4 className="font-display text-[13px] md:text-[14px] font-semibold text-white mb-1">
-                  {tooltipData.label}
-                </h4>
-                <p className="text-[11.5px] md:text-[12px] text-[#a0a0a0] leading-relaxed">
-                  {tooltipData.description}
-                </p>
-              </div>
-            </div>
-          )}
-          </div>
-
-          {/* Tablet (768-1023px) & PC (1440px+): Dedicated Node Inspector HUD */}
-          {(() => {
-            const inspected = tooltipData || nodesData.find((n) => n.id === 'backend');
-            const linked = nodeConnections[inspected.id] || [];
-            const inspectorCard = (
-              <div
-                className="rounded-2xl border border-white/10 bg-[#140d27]/85 backdrop-blur-xl p-5 shadow-2xl"
-                style={{ borderLeft: `3px solid ${inspected.accentColor}` }}
-              >
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-                    {tooltipData ? 'Active Node' : 'Tap or Hover Node'}
-                  </span>
-                  <span
-                    className="w-2 h-2 rounded-full"
-                    style={{ backgroundColor: inspected.accentColor, boxShadow: `0 0 10px ${inspected.accentColor}` }}
-                  />
-                </div>
-                <h4 className="font-display text-[17px] font-bold text-white mb-1.5">
-                  {inspected.label}
-                </h4>
-                <p className="text-[13px] text-white/65 leading-relaxed mb-4">
-                  {inspected.description}
-                </p>
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {inspected.techs.map((t) => (
-                    <span
-                      key={t}
-                      className="font-mono text-[10px] px-2.5 py-1 rounded-full border"
-                      style={{
-                        color: '#f0eeff',
-                        backgroundColor: `${inspected.accentColor}15`,
-                        borderColor: `${inspected.accentColor}35`,
-                      }}
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <div className="pt-3 border-t border-white/[0.06] flex flex-wrap items-center gap-1.5">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-white/35 mr-1">Links:</span>
-                  {linked.map((cid) => {
-                    const target = nodesData.find((n) => n.id === cid);
-                    return target ? (
-                      <button
-                        key={cid}
-                        type="button"
-                        onClick={() => handleNodeHover(cid)}
-                        className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 hover:border-white/30 transition-colors"
-                        style={{ color: target.accentColor }}
-                      >
-                        {target.label}
-                      </button>
-                    ) : null;
-                  })}
-                </div>
-              </div>
-            );
+          {/* Floating HTML Tooltip overlay (hover on desktop, tap on mobile/tablet) */}
+          {tooltipData && (() => {
+            const tx = isMobile ? tooltipData.mobileX : tooltipData.x;
+            const ty = isMobile ? tooltipData.mobileY : tooltipData.y;
+            const vw = isMobile ? 600 : 1000;
+            const vh = isMobile ? 940 : 600;
+            const leftPct = Math.min(78, Math.max(22, (tx / vw) * 100));
+            const isNearTop = (ty / vh) < 0.25;
             return (
-              <>
-                <div className="mt-6 block lg:hidden">{inspectorCard}</div>
-                <div className="hidden pc:block pc:col-span-3">{inspectorCard}</div>
-              </>
+              <div
+                className="absolute pointer-events-none z-20 transition-opacity duration-200"
+                style={{
+                  left: `${leftPct}%`,
+                  top: isNearTop ? `${(ty / vh) * 100 + 12}%` : `${(ty / vh) * 100 - 10}%`,
+                  transform: isNearTop ? 'translate(-50%, 10%)' : 'translate(-50%, -105%)',
+                }}
+              >
+                <div
+                  className="bg-[#0d0a1a]/90 backdrop-blur-[12px] border border-white/[0.12] rounded-lg p-3.5 md:p-4 max-w-[210px] md:max-w-[240px] shadow-2xl"
+                  style={{ borderLeft: `2px solid ${tooltipData.accentColor}` }}
+                >
+                  <h4 className="font-display text-[13px] md:text-[14px] font-semibold text-white mb-1">
+                    {tooltipData.label}
+                  </h4>
+                  <p className="text-[11.5px] md:text-[12px] text-[#a0a0a0] leading-relaxed">
+                    {tooltipData.description}
+                  </p>
+                </div>
+              </div>
             );
           })()}
         </div>
-        )}
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { useEffect, useRef } from 'react';
 
 // ─── Constellation data ────────────────────────────────────────────────────────
 const CONSTELLATION_DATA = [
@@ -81,12 +80,8 @@ const CONSTELLATION_DATA = [
 export default function SkillsSection() {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
-  const isMobile = useMediaQuery('(max-width: 767px)');
-  const [activeClusterId, setActiveClusterId] = useState('backend');
-  const [highlightedSkill, setHighlightedSkill] = useState(null);
 
   useEffect(() => {
-    if (isMobile) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -112,21 +107,29 @@ export default function SkillsSection() {
     const rebuildNodes = () => {
       nodes = [];
       links = [];
-      const scale = Math.min(1.05, Math.max(0.56, W / 860));
-      const padX = Math.max(68, 76 * scale);
-      const padY = 74;
+      const isNarrow = W < 500;
+      const scale = isNarrow ? Math.max(0.46, W / 740) : Math.min(1.05, Math.max(0.56, W / 860));
+      const scaleY = isNarrow ? 0.88 : scale;
+      const padX = isNarrow ? 56 : Math.max(68, 76 * scale);
+      const padY = isNarrow ? 52 : 74;
+
+      const mobileCoords = [
+        { x: 0.50, y: 0.14 },
+        { x: 0.50, y: 0.38 },
+        { x: 0.50, y: 0.62 },
+        { x: 0.50, y: 0.86 },
+      ];
 
       CONSTELLATION_DATA.forEach((cluster, ci) => {
-        // Keep horizontal cluster separation clean on Tablet while gently centering vertical bounds
-        const normX = cluster.x;
-        const normY = W < 760 ? 0.48 + (cluster.y - 0.5) * 0.80 : cluster.y;
+        const normX = isNarrow ? mobileCoords[ci].x : cluster.x;
+        const normY = isNarrow ? mobileCoords[ci].y : (W < 760 ? 0.48 + (cluster.y - 0.5) * 0.80 : cluster.y);
         const rawParentX = Math.min(W - padX * 1.35, Math.max(padX * 1.35, normX * W));
         const rawParentY = Math.min(H - padY * 1.65, Math.max(padY * 1.2, normY * H));
 
         const parent = {
           ...cluster,
           name: cluster.title,
-          size: Math.round(cluster.size * Math.max(0.8, Math.min(1, W / 700))),
+          size: Math.round(cluster.size * Math.max(0.76, Math.min(1, W / 700))),
           isMajor: true,
           seed: ci * 13,
           x: rawParentX,
@@ -139,7 +142,7 @@ export default function SkillsSection() {
 
         cluster.children.forEach((ch, i) => {
           const targetDx = ch.dx * scale;
-          const targetDy = ch.dy * scale;
+          const targetDy = ch.dy * scaleY;
           const clampedX = Math.min(W - padX, Math.max(padX, parent.x + targetDx));
           const clampedY = Math.min(H - padY, Math.max(padY, parent.y + targetDy));
 
@@ -386,9 +389,7 @@ export default function SkillsSection() {
       canvas.removeEventListener('pointerdown', onMove);
       cancelAnimationFrame(animId);
     };
-  }, [isMobile]);
-
-  const activeCluster = CONSTELLATION_DATA.find((c) => c.id === activeClusterId) || CONSTELLATION_DATA[0];
+  }, []);
 
   return (
     <section
@@ -497,113 +498,20 @@ export default function SkillsSection() {
             </div>
           </div>
 
-          {/* ── Right: Mobile Unique Constellation Cluster Explorer (< 768px) OR Desktop Galaxy Canvas (>= 768px) ── */}
-          {isMobile ? (
-            <div className="lg:col-span-7 mt-2 space-y-4">
-              {/* Cluster Selector Pills */}
-              <div className="grid grid-cols-2 gap-2">
-                {CONSTELLATION_DATA.map((cluster) => {
-                  const isActive = cluster.id === activeCluster.id;
-                  return (
-                    <button
-                      key={cluster.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveClusterId(cluster.id);
-                        setHighlightedSkill(null);
-                      }}
-                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left transition-all duration-300"
-                      style={{
-                        backgroundColor: isActive ? `${cluster.glowColor}1a` : 'rgba(255,255,255,0.025)',
-                        borderColor: isActive ? `${cluster.glowColor}80` : 'rgba(255,255,255,0.08)',
-                        boxShadow: isActive ? `0 0 20px -6px ${cluster.glowColor}60` : 'none',
-                      }}
-                    >
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0 transition-transform duration-300"
-                        style={{
-                          backgroundColor: cluster.glowColor,
-                          boxShadow: isActive ? `0 0 10px ${cluster.glowColor}` : 'none',
-                          transform: isActive ? 'scale(1.2)' : 'scale(1)',
-                        }}
-                      />
-                      <span className={`font-mono text-[11px] uppercase tracking-wider truncate ${isActive ? 'text-white font-semibold' : 'text-white/55'}`}>
-                        {cluster.shortTitle}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Active Constellation Star Panel */}
-              <div
-                className="relative rounded-2xl border p-5 overflow-hidden"
-                style={{
-                  background: `radial-gradient(circle at 50% 0%, ${activeCluster.glowColor}1a 0%, rgba(16,11,32,0.9) 70%)`,
-                  borderColor: `${activeCluster.glowColor}40`,
-                }}
-              >
-                {/* Decorative constellation node pulse + header */}
-                <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-white/[0.06]">
-                  <div className="flex items-center gap-2.5">
-                    <span className="relative flex h-3 w-3">
-                      <span
-                        className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                        style={{ backgroundColor: activeCluster.glowColor }}
-                      />
-                      <span
-                        className="relative inline-flex rounded-full h-3 w-3"
-                        style={{ backgroundColor: activeCluster.glowColor }}
-                      />
-                    </span>
-                    <h3 className="font-display text-[13px] font-bold tracking-[0.12em] uppercase text-white">
-                      {activeCluster.title}
-                    </h3>
-                  </div>
-                  <span className="font-mono text-[10px] text-white/40">
-                    {activeCluster.children.length} nodes
-                  </span>
-                </div>
-
-                {/* Interactive Glowing Skill Orbit Chips */}
-                <div className="flex flex-wrap gap-2">
-                  {activeCluster.children.map((skill) => {
-                    const isPicked = highlightedSkill === skill.name;
-                    return (
-                      <button
-                        key={skill.name}
-                        type="button"
-                        onClick={() => setHighlightedSkill(isPicked ? null : skill.name)}
-                        className="px-3.5 py-2 rounded-full font-display text-[12.5px] transition-all duration-300 border active:scale-95"
-                        style={{
-                          color: isPicked ? '#ffffff' : skill.color,
-                          backgroundColor: isPicked ? `${skill.color}38` : `${skill.color}16`,
-                          borderColor: isPicked ? skill.color : `${skill.color}48`,
-                          boxShadow: isPicked ? `0 0 18px ${skill.color}55` : 'none',
-                        }}
-                      >
-                        {skill.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div
-              className="lg:col-span-7 relative h-[560px] md:h-[640px] lg:h-[620px] xl:h-[680px] w-full flex items-center justify-center pointer-events-auto"
-              style={{
-                maskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
-                WebkitMaskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
-              }}
-            >
-              <canvas
-                ref={canvasRef}
-                className="w-full h-full"
-                style={{ display: 'block', background: 'transparent' }}
-              />
-            </div>
-          )}
+          {/* ── Right: Interactive Galaxy Constellation Canvas across ALL screen sizes ── */}
+          <div
+            className="lg:col-span-7 relative h-[760px] sm:h-[640px] md:h-[640px] lg:h-[620px] xl:h-[680px] w-full flex items-center justify-center pointer-events-auto"
+            style={{
+              maskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 94% 90% at 50% 50%, #000 70%, transparent 100%)',
+            }}
+          >
+            <canvas
+              ref={canvasRef}
+              className="w-full h-full"
+              style={{ display: 'block', background: 'transparent' }}
+            />
+          </div>
 
         </div>
       </div>

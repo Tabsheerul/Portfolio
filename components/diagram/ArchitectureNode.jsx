@@ -58,11 +58,11 @@ export default function ArchitectureNode({
   }, { dependencies: [isActive, isDimmed] });
 
   return (
-    <g
-      ref={groupRef}
-      className="architecture-node"
-      transform={`translate(${x}, ${y})`}
-      style={{ cursor: 'pointer' }}
+    <g transform={`translate(${x}, ${y})`}>
+      <g
+        ref={groupRef}
+        className="architecture-node"
+        style={{ cursor: 'pointer' }}
       onMouseEnter={() => onHover(id)}
       onMouseLeave={() => onLeave()}
       onFocus={() => onFocus?.(id)}
@@ -133,6 +133,7 @@ export default function ArchitectureNode({
           {tech}
         </text>
       ))}
+      </g>
     </g>
   );
 }
