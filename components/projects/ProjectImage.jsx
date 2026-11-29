@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useEffect } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 
 /**
@@ -202,11 +203,13 @@ export default function ProjectImage({ project, isReversed }) {
 
       <div ref={imageRef} className="w-full h-full relative" style={{ transformStyle: 'preserve-3d' }}>
         {project.image ? (
-          <img
+          <Image
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            decoding="async"
+            fill
+            sizes="(max-width: 768px) 90vw, (max-width: 1280px) 60vw, 760px"
+            quality={82}
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         ) : (
           pattern

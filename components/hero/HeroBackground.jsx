@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useMemo } from 'react';
+import { useRef, useMemo, useState, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -243,30 +243,46 @@ function DeepCosmicDust({ count = 600 }) {
 // Main Exported HeroBackground Component
 // ─────────────────────────────────────────────
 export default function HeroBackground({ particleCount = 1600 }) {
+  const wrapperRef = useRef(null);
+  const [isInView, setIsInView] = useState(true);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <Canvas
-      camera={{ position: [0, 0, 7], fov: 60 }}
-      dpr={[1, 1.5]}
-      frameloop="always"
-      style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        zIndex: 0,
-      }}
-      gl={{
-        antialias: false,
-        alpha: true,
-        powerPreference: 'high-performance',
-      }}
-      onCreated={({ gl }) => {
-        gl.setClearColor('#0d0a1a', 1);
-      }}
-    >
-      <DeepCosmicDust count={600} />
-      <StarField count={particleCount} />
-    </Canvas>
+    <div ref={wrapperRef} className="absolute inset-0 w-full h-full">
+      <Canvas
+        camera={{ position: [0, 0, 7], fov: 60 }}
+        dpr={[1, 1.35]}
+        frameloop={isInView ? 'always' : 'demand'}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          zIndex: 0,
+        }}
+        gl={{
+          antialias: false,
+          alpha: true,
+          powerPreference: 'high-performance',
+        }}
+        onCreated={({ gl }) => {
+          gl.setClearColor('#0d0a1a', 1);
+        }}
+      >
+        <DeepCosmicDust count={particleCount < 1000 ? 280 : 500} />
+        <StarField count={particleCount} />
+      </Canvas>
+    </div>
   );
 }

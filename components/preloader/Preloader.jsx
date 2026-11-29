@@ -31,32 +31,32 @@ export default function Preloader() {
         }
       });
 
-      // Phase 1: Name characters stagger in (starts at 0s)
+      // Phase 1: Name characters stagger in (snappy)
       tl.fromTo('.preloader-char', 
         { y: '100%', opacity: 0 },
-        { y: '0%', opacity: 1, duration: 0.8, stagger: 0.03, ease: 'power3.out' }
+        { y: '0%', opacity: 1, duration: 0.42, stagger: 0.015, ease: 'power3.out' }
       );
 
-      // Phase 2: Progress counter and bar appear (starts at 0.5s)
+      // Phase 2: Progress counter and bar appear
       tl.fromTo('.preloader-progress-container',
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.5 },
-        0.5
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.25 },
+        0.15
       );
 
-      // Bar fill animation (starts at 0.5s, lasts 2.5s)
+      // Bar fill animation (fast 0.65s)
       tl.fromTo('.preloader-bar-fill',
         { scaleX: 0 },
-        { scaleX: 1, duration: 2.5, ease: 'power1.inOut' },
-        0.5
+        { scaleX: 1, duration: 0.65, ease: 'power2.inOut' },
+        0.18
       );
 
       // Counter number animation using a proxy object
       const counterObj = { val: 0 };
       tl.to(counterObj, {
         val: 100,
-        duration: 2.5,
-        ease: 'power1.inOut',
+        duration: 0.65,
+        ease: 'power2.inOut',
         onUpdate: () => {
           const val = Math.floor(counterObj.val);
           setLoadingProgress(val);
@@ -65,30 +65,29 @@ export default function Preloader() {
             progressEl.textContent = val.toString().padStart(3, '0') + '%';
           }
         }
-      }, 0.5);
+      }, 0.18);
 
-      // Phase 3: Subtitle fade in (starts at 2s)
+      // Phase 3: Subtitle fade in
       tl.fromTo('.preloader-subtitle',
         { opacity: 0 },
-        { opacity: 1, duration: 0.5 },
-        2
+        { opacity: 1, duration: 0.25 },
+        0.45
       );
 
-      // Phase 4: Exit animation (starts at 3s)
-      // Content fades and moves up
+      // Phase 4: Exit animation
       tl.to('.preloader-content', {
-        y: -50,
+        y: -40,
         opacity: 0,
-        duration: 0.5,
+        duration: 0.28,
         ease: 'power2.in'
-      }, 3.0); // start slightly after phase 3 completes
+      }, 0.85);
 
       // Background slides up and away
       tl.to('.preloader-bg', {
         yPercent: -100,
-        duration: 0.8,
+        duration: 0.48,
         ease: 'power4.inOut'
-      }, 3.1);
+      }, 0.92);
 
     }, containerRef);
 
