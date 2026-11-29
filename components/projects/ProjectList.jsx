@@ -89,24 +89,30 @@ export default function ProjectList() {
     setMobileIndex(clamped);
   };
 
+  const mobileScrollRafRef = useRef(null);
+
   const handleMobileDeckScroll = () => {
-    const deck = mobileDeckRef.current;
-    if (!deck) return;
-    const children = Array.from(deck.children);
-    const center = deck.scrollLeft + deck.clientWidth / 2;
-    let closestIdx = 0;
-    let minDist = Infinity;
-    children.forEach((child, idx) => {
-      const childCenter = child.offsetLeft + child.offsetWidth / 2;
-      const d = Math.abs(childCenter - center);
-      if (d < minDist) {
-        minDist = d;
-        closestIdx = idx;
+    if (mobileScrollRafRef.current) return;
+    mobileScrollRafRef.current = requestAnimationFrame(() => {
+      mobileScrollRafRef.current = null;
+      const deck = mobileDeckRef.current;
+      if (!deck) return;
+      const children = Array.from(deck.children);
+      const center = deck.scrollLeft + deck.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      children.forEach((child, idx) => {
+        const childCenter = child.offsetLeft + child.offsetWidth / 2;
+        const d = Math.abs(childCenter - center);
+        if (d < minDist) {
+          minDist = d;
+          closestIdx = idx;
+        }
+      });
+      if (closestIdx !== mobileIndex) {
+        setMobileIndex(closestIdx);
       }
     });
-    if (closestIdx !== mobileIndex) {
-      setMobileIndex(closestIdx);
-    }
   };
 
   const currentMobileProject = projects[mobileIndex] || projects[0];

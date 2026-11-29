@@ -199,17 +199,38 @@ export default function SkillsSection() {
     resize();
     window.addEventListener('resize', resize);
 
-    // ─── Mouse / Touch with smooth lag ─────────────────────────────────────────
+    // ─── Mouse / Touch with smooth lag + click-to-highlight ─────────────────────
     const mouse = { x: W * 0.5, y: H * 0.5, tx: W * 0.5, ty: H * 0.5 };
+    let selectedName = null;
+
     const onMove = (e) => {
       const r = canvas.getBoundingClientRect();
       mouse.tx = e.clientX - r.left;
       mouse.ty = e.clientY - r.top;
     };
 
+    const onPointerDown = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const px = e.clientX - r.left;
+      const py = e.clientY - r.top;
+      mouse.tx = px;
+      mouse.ty = py;
+
+      let closest = null;
+      let bestDist = 48;
+      nodes.forEach((n) => {
+        const d = Math.hypot(px - n.x, py - n.y);
+        if (d < bestDist) {
+          bestDist = d;
+          closest = n;
+        }
+      });
+      selectedName = closest ? (selectedName === closest.name ? null : closest.name) : null;
+    };
+
     const container = containerRef.current || canvas.parentElement;
     container?.addEventListener('mousemove', onMove);
-    canvas.addEventListener('pointerdown', onMove);
+    canvas.addEventListener('pointerdown', onPointerDown);
 
     // ─── Helper: safe shadow ────────────────────────────────────────────────────
     const setShadow = (color, blur) => {
@@ -247,12 +268,11 @@ export default function SkillsSection() {
       const ox = (mouse.x - W * 0.5) * 0.025;
       const oy = (mouse.y - H * 0.5) * 0.025;
 
-      // ── Draw ambient background stars (subtle galaxy depth) ─────────────────
+      // ── Draw ambient background stars (steady, no auto-blinking) ───────────
       bgStars.forEach(st => {
-        const a = st.alpha * (0.6 + 0.4 * Math.sin(time * 1.5 + st.seed));
         ctx.beginPath();
         ctx.arc(st.x * W + ox * 0.35, st.y * H + oy * 0.35, st.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(192, 198, 255, ${a})`;
+        ctx.fillStyle = `rgba(192, 198, 255, ${st.alpha})`;
         ctx.fill();
       });
 
@@ -265,7 +285,8 @@ export default function SkillsSection() {
           n.x = n.parentRef.x + (n.curDx || n.dx) + Math.sin(time * 1.1 + n.seed) * 2.5;
           n.y = n.parentRef.y + (n.curDy || n.dy) + Math.cos(time * 0.9 + n.seed) * 2.5;
         }
-        n.hovered = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 50;
+        const isMouseOver = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 48;
+        n.hovered = n.name === selectedName || isMouseOver;
       });
 
       // ── Draw links ──────────────────────────────────────────────────────────
@@ -317,8 +338,11 @@ export default function SkillsSection() {
           ctx.fillStyle = halo;
           ctx.fill();
 
-          n.pulseT += 0.025;
-          const pr = 14 + Math.abs(Math.sin(n.pulseT)) * 12;
+          let pr = 18;
+          if (hov) {
+            n.pulseT += 0.05;
+            pr = 16 + Math.abs(Math.sin(n.pulseT)) * 12;
+          }
           ctx.beginPath();
           ctx.arc(n.x, n.y, pr, 0, Math.PI * 2);
           ctx.strokeStyle = `${n.glowColor}${hov ? '50' : '28'}`;
@@ -385,7 +409,7 @@ export default function SkillsSection() {
     return () => {
       window.removeEventListener('resize', resize);
       container?.removeEventListener('mousemove', onMove);
-      canvas.removeEventListener('pointerdown', onMove);
+      canvas.removeEventListener('pointerdown', onPointerDown);
       cancelAnimationFrame(animId);
     };
   }, []);

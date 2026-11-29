@@ -134,8 +134,8 @@ export default function SystemArchitecture() {
   const isMobile = useMediaQuery('(max-width: 767px)');
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  const viewBox = isMobile ? '0 0 600 940' : '0 0 1000 600';
-  const nodeRadius = isMobile ? 46 : 50;
+  const viewBox = isMobile ? '45 10 510 920' : '0 0 1000 600';
+  const nodeRadius = isMobile ? 56 : 50;
 
   // Get position for responsive SVG diagram (portrait topology on mobile, landscape on tablet/laptop/PC)
   const getPos = (node) => ({
@@ -292,7 +292,7 @@ export default function SystemArchitecture() {
         </div>
 
         {/* ─── All Screens: Interactive SVG Network Diagram (portrait topology on Mobile, landscape on Tablet/Laptop/PC) ─── */}
-        <div className="relative w-full">
+        <div className="relative -mx-3 sm:mx-0 w-[calc(100%+1.5rem)] sm:w-full">
           <svg
             ref={svgRef}
             className="w-full h-auto block"

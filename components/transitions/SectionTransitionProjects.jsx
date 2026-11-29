@@ -13,13 +13,32 @@ export default function SectionTransitionProjects() {
   useGSAP(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
-    const isSmall = window.innerWidth < 640;
+    const isSmall = window.innerWidth < 768;
+
+    if (isSmall) {
+      gsap.fromTo('.transition-projects-line',
+        { y: 36, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 75%',
+            toggleActions: 'play none none none',
+          },
+        }
+      );
+      return;
+    }
 
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
         start: 'top top',
-        end: isSmall ? '+=75%' : '+=100%',
+        end: '+=100%',
         pin: true,
         scrub: 1,
       },

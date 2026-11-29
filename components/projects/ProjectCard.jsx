@@ -24,7 +24,7 @@ export default function ProjectCard({ project, index, total, compact = false }) 
     return (
       <article
         ref={cardRef}
-        className="relative flex-shrink-0 w-[86vw] max-w-[440px] snap-center rounded-2xl border border-white/10 bg-[#181030]/80 backdrop-blur-md p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-[0_20px_50px_rgba(0,0,0,0.45)] overflow-hidden"
+        className="relative flex-shrink-0 w-[86vw] max-w-[440px] snap-center rounded-2xl border border-white/10 bg-[#181030] p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-[0_10px_28px_rgba(0,0,0,0.35)] overflow-hidden"
         style={{
           borderTopColor: `${project.accentColor}60`,
         }}
