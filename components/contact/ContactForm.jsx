@@ -49,19 +49,25 @@ export default function ContactForm() {
     setStatus('submitting');
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '153b8260-5340-4c70-90dc-c46597295ac0',
+          subject: `Portfolio Inquiry from ${formData.name}`,
+          from_name: 'Tabsheerul Portfolio',
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
       });
 
       const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.error || 'Failed to send');
-      }
-
-      if (data.mode === 'mailto' && data.mailtoUrl) {
-        window.location.href = data.mailtoUrl;
+      if (!res.ok || !data.success) {
+        throw new Error(data?.message || 'Failed to send');
       }
 
       setStatus('success');
